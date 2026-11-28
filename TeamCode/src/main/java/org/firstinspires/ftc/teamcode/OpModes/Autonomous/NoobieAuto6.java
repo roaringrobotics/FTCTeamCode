@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes.Autonomous.Tests;
+package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -35,15 +35,17 @@ public class NoobieAuto6 extends LinearOpMode {
         }
 
         stateTimer.reset();
+        driveTrain.imu.reset();
+        sleep(300);
         telemetry.addData("Status", "Started");
         telemetry.update();
         // Start autonomous
         double power = 0.5;
-        driveTrain.driveToFieldCentric(-24, 0, 90, power);
+        driveTrain.driveToFieldCentric(-4, 17, 0, power);
         //shoot here
         sleep(5000);
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(3, 3, 0, power);
-        driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
+        driveTrain.driveToFieldCentric(-30, 17, 0, power);
+        driveTrain.driveToFieldCentric(-30, 88, -90, power);
+        driveTrain.driveToFieldCentric(-45, 88, -90, power);
     }
 }
