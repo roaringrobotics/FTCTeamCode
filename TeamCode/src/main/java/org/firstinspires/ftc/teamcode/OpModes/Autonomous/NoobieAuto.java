@@ -1,17 +1,11 @@
-package org.firstinspires.ftc.teamcode.OpModes.Autonomous.Tests;
+package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Implementations.AndroidLog;
-import org.firstinspires.ftc.teamcode.Implementations.SystemTimeSource;
-import org.firstinspires.ftc.teamcode.Pathing.PowerRampController;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
-import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
-import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
-import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
+
 @Autonomous(name = "NoobieAuto", group = "Test")
 public class NoobieAuto extends LinearOpMode {
     private DriveTrain driveTrain;
