@@ -1,12 +1,9 @@
 package org.firstinspires.ftc.teamcode.OpModes.Autonomous.Tests;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Implementations.AndroidLog;
 import org.firstinspires.ftc.teamcode.Implementations.SystemTimeSource;
 import org.firstinspires.ftc.teamcode.Pathing.PID;
 import org.firstinspires.ftc.teamcode.Pathing.PowerRampController;
-import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
-import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 
@@ -77,14 +74,14 @@ public class ShooterMotorTest extends LinearOpMode {
             telemetry.addData("PID Values", "kp: %.5f ki: %.5f kd: %.5f", kpi, kii, kdi);
             telemetry.addData("PID Change", change);
             telemetry.update();
-            shooter.setPidShooterValues(kps, kis, kds);
-            shooter.setPidIntakeValues(kpi, kii, kdi);
+            shooter.setPidNectarShooterValues(kps, kis, kds);
+            shooter.setPidNectarIntakeValues(kpi, kii, kdi);
         }
 
         // Start autonomous
         while (!isStopRequested()) {
-            shooter.startShooterMotor(750);
-            shooter.startIntakeMotor(750);
+            shooter.startNectarShooter(1100);
+            shooter.startNectarIntakeMotor(1100);
 //            if (gamepad2.right_bumper) {
 //                shooter.startShooterMotor(-45);
 //                shooter.startIntakeMotor(45);
@@ -99,8 +96,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //                shooter.startShooterMotor(0);
 //                shooter.startIntakeMotor(0);
 //            }
-            dashboardTelemetry.addData("Shooter Motor", shooter.getShooterMotorVelocity());
-            dashboardTelemetry.addData("Intake Motor", shooter.getIntakeMotorVelocity());
+            dashboardTelemetry.addData("Shooter Motor", shooter.getNectarShooterMotorVelocity());
+            dashboardTelemetry.addData("Intake Motor", shooter.getNectarIntakeMotorVelocity());
             dashboardTelemetry.update();
         }
     }
