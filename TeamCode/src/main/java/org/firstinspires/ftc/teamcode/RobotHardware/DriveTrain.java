@@ -59,6 +59,7 @@ public class DriveTrain {
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        // define imu in driveTrain class
         imu = new PinpointImpl(hardwareMap);
     }
 
@@ -207,8 +208,15 @@ public class DriveTrain {
     public void driveToRelative(double x, double y,
                                 double endDegrees,
                                 double power,
+                                boolean isRed,
                                 double kpl, double kil, double kdl,
                                 double kpr, double kir, double kdr) throws Exception {
+        // Change x and endDegrees if on red side
+        if (isRed) {
+            x = -x;
+            endDegrees = -endDegrees;
+        }
+
         // Change from a -180 - 180 degree system into a 0 - 360 degree system
         endDegrees = Util.angleWrapDegrees(endDegrees);
 
@@ -339,29 +347,93 @@ public class DriveTrain {
 
         stopMotors();
     }
+
+    // Overloaded method for driveToRelative with default PID values
     public void driveToRelative(double x, double y,
                                 double endDegrees,
                                 double power) {
         try {
-            driveToRelative(x, y, endDegrees, power, kpl, kil, kdl, kpr, kir, kdr);
+            driveToRelative(x, y, endDegrees, power, false, kpl, kil, kdl, kpr, kir, kdr);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
+    // Overloaded method for driveToRelative with custom PID values
+    public void driveToRelative(double x, double y,
+                                double endDegrees,
+                                double power,
+                                double kpl, double kil, double kdl,
+                                double kpr, double kir, double kdr) {
+        try {
+            driveToRelative(x, y, endDegrees, power, false, kpl, kil, kdl, kpr, kir, kdr);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Field centric drive to a specific field position (x, y) with a target heading (endDegrees).
     public void driveToFieldCentric(double x, double y,
                                     double endDegrees,
-                                    double power) {
+                                    double power,
+                                    boolean isRed) {
         // convert field centric inputs to relative inputs
         Pose2D pos = imu.getPose();
         x = x - pos.getX(DistanceUnit.INCH);
         y = y - pos.getY(DistanceUnit.INCH);
 
         try {
-            driveToRelative(x, y, endDegrees, power, kpl, kil, kdl, kpr, kir, kdr);
+            driveToRelative(x, y, endDegrees, power, isRed, kpl, kil, kdl, kpr, kir, kdr);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
+    // Overloaded method for driveToFieldCentric with default isRed = false
+    public void driveToFieldCentric(double x, double y,
+                                    double endDegrees,
+                                    double power) {
+        driveToFieldCentric(x, y, endDegrees, power, false);
+    }
+
+    // Overloaded method for driveToFieldCentric with custom PID values
+    public void driveToFieldCentric(double x, double y,
+                                    double endDegrees,
+                                    double power,
+                                    boolean isRed,
+                                    double kpl, double kil, double kdl,
+                                    double kpr, double kir, double kdr) {
+        // convert field centric inputs to relative inputs
+        Pose2D pos = imu.getPose();
+        x = x - pos.getX(DistanceUnit.INCH);
+        y = y - pos.getY(DistanceUnit.INCH);
+
+        try {
+            driveToRelative(x, y, endDegrees, power, isRed, kpl, kil, kdl, kpr, kir, kdr);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Overloaded method for driveToFieldCentric with custom PID values and isRed = false
+    public void driveToFieldCentric(double x, double y,
+                                    double endDegrees,
+                                    double power,
+                                    double kpl, double kil, double kdl,
+                                    double kpr, double kir, double kdr) {
+        // convert field centric inputs to relative inputs
+        Pose2D pos = imu.getPose();
+        x = x - pos.getX(DistanceUnit.INCH);
+        y = y - pos.getY(DistanceUnit.INCH);
+
+        try {
+            driveToRelative(x, y, endDegrees, power, false, kpl, kil, kdl, kpr, kir, kdr);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Power scaling method to adjust robot speed in TeleOp
     public double powerScaler(boolean fullSpeed, boolean quarterSpeed) {
         double powerScale;
         if (fullSpeed) {
@@ -373,6 +445,7 @@ public class DriveTrain {
         }
         return powerScale;
     }
+
     // old DriveTrain code
     /**
      * Rotates the robot in place by a relative angle (positive = clockwise, negative = counterclockwise).
