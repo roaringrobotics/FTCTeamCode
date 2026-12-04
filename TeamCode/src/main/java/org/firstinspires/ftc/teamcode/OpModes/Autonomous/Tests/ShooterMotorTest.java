@@ -33,15 +33,10 @@ public class ShooterMotorTest extends LinearOpMode {
         double x = 0;
         double h = 0;
 
-        // These values work for shooter motor
-        double kps = 350.0;
-        double kis = 1.0;
-        double kds = 1.0;
-
-        // I don't get how these values are so different
-        double kpi = 1.0;
-        double kii = 2.0;
-        double kdi = 5.0;
+        // PID tuning values
+        double kps = 1.0;
+        double kis = 2.0;
+        double kds = 0.0;
         double change = 1;
 
         double targetDistance = 0;
@@ -57,28 +52,29 @@ public class ShooterMotorTest extends LinearOpMode {
             } else if (gamepad2.leftBumperWasPressed()) {
                 change *= 10;
             }
-
             if (gamepad2.a && gamepad2.dpadUpWasReleased()) {
-                kdi += change;
+                kds += change;
             } else if (gamepad2.a && gamepad2.dpadDownWasPressed()) {
-                kdi -= change;
+                kds -= change;
             } else if (gamepad2.b && gamepad2.dpadUpWasReleased()) {
-                kii += change;
+                kis += change;
             } else if (gamepad2.b && gamepad2.dpadDownWasPressed()) {
-                kii -= change;
+                kis -= change;
             } else if (gamepad2.y && gamepad2.dpadUpWasReleased()) {
-                kpi += change;
+                kps += change;
             } else if (gamepad2.y && gamepad2.dpadDownWasPressed()) {
-                kpi -= change;
+                kps -= change;
             }
 
-            telemetry.addData("PID Values", "kp: %.5f ki: %.5f kd: %.5f", kpi, kii, kdi);
+            telemetry.addData("PID Values", "kp: %.5f ki: %.5f kd: %.5f", kps, kis, kds);
             telemetry.addData("PID Change", change);
             telemetry.update();
-            shooter.setPidNectarShooterValues(kps, kis, kds);
-            shooter.setPidNectarIntakeValues(kpi, kii, kdi);
-            shooter.setPidPollenShooterValues(kps, kis, kds);
-            shooter.setPidPollenIntakeValues(kpi, kii, kdi);
+
+            // Working PID values for each shooter motor
+            shooter.setPidNectarShooterValues(350.0, 1.0, 1.0);
+            shooter.setPidNectarIntakeValues(1.0, 2.0, 5.0);
+            shooter.setPidPollenShooterValues(1.0, 10.0, 0.0);
+            shooter.setPidPollenIntakeValues(150.0, 2.0, 0.0);
         }
 
         // Start autonomous
@@ -99,13 +95,13 @@ public class ShooterMotorTest extends LinearOpMode {
 ////                shooter.startShooterMotor(0);
 ////                shooter.startIntakeMotor(0);
 ////            }
-//            dashboardTelemetry.addData("Shooter Motor", shooter.getNectarShooterMotorVelocity());
-//            dashboardTelemetry.addData("Intake Motor", shooter.getNectarIntakeMotorVelocity());
+//            dashboardTelemetry.addData("Shooter Motor", shooter.getNectarShooterVelocity());
+//            dashboardTelemetry.addData("Intake Motor", shooter.getNectarIntakeVelocity());
 //            dashboardTelemetry.update();
 //        }
         while (!isStopRequested()) {
             shooter.startPollenShooter(1130);
-            shooter.startPollenIntakeMotor(1130);
+            shooter.startPollenIntake(1130);
 //            if (gamepad2.right_bumper) {
 //                shooter.startShooterMotor(-45);
 //                shooter.startIntakeMotor(45);
@@ -120,8 +116,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //                shooter.startShooterMotor(0);
 //                shooter.startIntakeMotor(0);
 //            }
-            dashboardTelemetry.addData("Shooter Motor", shooter.getPollenShooterMotorVelocity());
-            dashboardTelemetry.addData("Intake Motor", shooter.getPollenIntakeMotorVelocity());
+            dashboardTelemetry.addData("Shooter Motor", shooter.getPollenShooterVelocity());
+            dashboardTelemetry.addData("Intake Motor", shooter.getPollenIntakeVelocity());
             dashboardTelemetry.update();
         }
     }

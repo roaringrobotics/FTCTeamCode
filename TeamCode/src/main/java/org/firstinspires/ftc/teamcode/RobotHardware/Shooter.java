@@ -88,23 +88,24 @@ public class Shooter {
 
     // velocity is set in ticks per second
     // GoBilda's 6000 RPM motor max ticks per second is 2800
-    public void startNectarIntakeMotor(double velocity) {
-//        velocity /= RPM_PER_TICKS;
-        //intakeMotor.setVelocity(velocity);
+    public void startNectarIntake(double velocity) {
         nectarIntakeMotor.setVelocity(velocity);
     }
-    public void startPollenIntakeMotor(double velocity) {
-//        velocity /= RPM_PER_TICKS;
-        //intakeMotor.setVelocity(velocity);
+    public void startPollenIntake(double velocity) {
         pollenIntakeMotor.setVelocity(velocity);
     }
-    public void startNectarIntakeMotor(double velocity, AngleUnit unit) {
+    public void startNectarIntake(double velocity, AngleUnit unit) {
         nectarIntakeMotor.setVelocity(velocity, unit);
     }
-    public void startPollenIntakeMotor(double velocity, AngleUnit unit) {
+    public void startPollenIntake(double velocity, AngleUnit unit) {
         pollenIntakeMotor.setVelocity(velocity, unit);
     }
     public void startNectarShooter(double velocity) {
+        nectarIntakeMotor.setVelocity(velocity);
+        nectarShooterMotor.setVelocity(velocity);
+    }
+    public void startNectarShooter() {
+        double velocity = 1100;
         nectarIntakeMotor.setVelocity(velocity);
         nectarShooterMotor.setVelocity(velocity);
     }
@@ -112,25 +113,30 @@ public class Shooter {
         pollenIntakeMotor.setVelocity(velocity);
         pollenShooterMotor.setVelocity(velocity);
     }
-    public void stopNectarShooterMotor() {
+    public void startPollenShooter() {
+        double velocity = 1130;
+        pollenIntakeMotor.setVelocity(velocity);
+        pollenShooterMotor.setVelocity(velocity);
+    }
+    public void stopNectarShooter() {
         nectarIntakeMotor.setVelocity(0.0);
         nectarShooterMotor.setVelocity(0.0);
     }
-    public void stopPollenShooterMotor() {
+    public void stopPollenShooter() {
         pollenIntakeMotor.setVelocity(0.0);
         pollenShooterMotor.setVelocity(0.0);
     }
 
-    public double getNectarIntakeMotorVelocity() {
+    public double getNectarIntakeVelocity() {
         return nectarIntakeMotor.getVelocity();
     }
-    public double getNectarShooterMotorVelocity() {
+    public double getNectarShooterVelocity() {
         return nectarShooterMotor.getVelocity();
     }
-    public double getPollenIntakeMotorVelocity() {
+    public double getPollenIntakeVelocity() {
         return pollenIntakeMotor.getVelocity();
     }
-    public double getPollenShooterMotorVelocity() {
+    public double getPollenShooterVelocity() {
         return pollenShooterMotor.getVelocity();
     }
 
@@ -165,10 +171,10 @@ public class Shooter {
         nectarShooterMotor.setVelocityPIDFCoefficients(kp, ki, kd, 12);
     }
     public void setPidPollenIntakeValues(double kp, double ki, double kd) {
-        nectarIntakeMotor.setVelocityPIDFCoefficients(kp, ki, kd, 12);
+        pollenIntakeMotor.setVelocityPIDFCoefficients(kp, ki, kd, 12);
     }
     public void setPidPollenShooterValues(double kp, double ki, double kd) {
-        nectarShooterMotor.setVelocityPIDFCoefficients(kp, ki, kd, 12);
+        pollenShooterMotor.setVelocityPIDFCoefficients(kp, ki, kd, 12);
     }
 }
 
