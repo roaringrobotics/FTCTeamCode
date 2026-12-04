@@ -79,7 +79,7 @@ public class ShooterMotorTest extends LinearOpMode {
 
         // Start autonomous
 //        while (!isStopRequested()) {
-//            shooter.startNectarShooter(1100);
+//            shooter.startNectar(1100);
 //            shooter.startNectarIntakeMotor(1100);
 ////            if (gamepad2.right_bumper) {
 ////                shooter.startShooterMotor(-45);
@@ -100,8 +100,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //            dashboardTelemetry.update();
 //        }
         while (!isStopRequested()) {
-            shooter.startPollenShooter();
-            shooter.startNectarShooter();
+            shooter.startPollen();
+            shooter.startNectar();
 //            if (gamepad2.right_bumper) {
 //                shooter.startShooterMotor(-45);
 //                shooter.startIntakeMotor(45);

@@ -8,6 +8,7 @@ public interface IntakeI {
     /**
      * sets the power intake runs at
      * @param power
+     * -1.0 - 1.0
      */
     void setPower(double power);
 

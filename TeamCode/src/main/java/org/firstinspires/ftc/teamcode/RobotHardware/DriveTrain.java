@@ -121,6 +121,14 @@ public class DriveTrain {
 
         }
     }
+
+    /**
+     * Teleop program for driving the robot relative to the robot
+     * @param robotX left and right inputs on a joystick
+     * @param robotY up and down inputs on a joystick
+     * @param rightStickX left and right inputs on other joystick
+     * @param powerScale speed of the robot (defined by powerScaler usually)
+     */
     public void driveRobotCentric(double robotX, double robotY,
                                   double rightStickX, // rightStickX rotates the robot
                                   double powerScale){
@@ -138,6 +146,7 @@ public class DriveTrain {
         setBackRightPower(frontRightPower * powerScale);
         setFrontRightPower(backRightPower * powerScale);
     }
+
     public void driveFieldCentric(double fieldX, double fieldY,
                                   double rightStickX, // rightStickX rotates the robot
                                   double powerScale) {
@@ -159,6 +168,7 @@ public class DriveTrain {
         frontRight.setPower(fcPowerLevels.frontRightPower * powerScale);
         backRight.setPower(fcPowerLevels.backRightPower * powerScale);
     }
+
     @SuppressLint("DefaultLocale")
     private void getFieldCentricPowerLevels(
             double fieldX, // - left, + right
@@ -182,6 +192,7 @@ public class DriveTrain {
                         Math.toDegrees(botHeading)));
         dashboardTelemetry.update();
     }
+
     public static FieldCentricPowerLevels computeFieldCentricPowerLevels(
             double fieldX,
             double fieldY,
@@ -204,6 +215,22 @@ public class DriveTrain {
 
         return out;
     }
+
+    /**
+     * Robot drives to a specific coordinate relative to its current position
+     * @param x x position; +x is to the right of the robot, -x is to the left
+     * @param y y position; +y is forward, -y is backwards
+     * @param endDegrees the degrees the robot is facing from the original starting position from start of opmode
+     * @param power power level for the motors
+     * @param isRed inverts x and endDegrees for red-side play
+     * @param kpl linear proportional variable
+     * @param kil linear integral variable
+     * @param kdl linear derivative variable
+     * @param kpr rotation proportional variable
+     * @param kir rotation integral variable
+     * @param kdr rotation derivative variable
+     * @throws Exception
+     */
     @SuppressLint("DefaultLocale")
     public void driveToRelative(double x, double y,
                                 double endDegrees,
@@ -348,7 +375,13 @@ public class DriveTrain {
         stopMotors();
     }
 
-    // Overloaded method for driveToRelative with default PID values
+    /**
+     * Robot drives to a specific coordinate relative to its current position
+     * @param x x position; +x is to the right of the robot, -x is to the left
+     * @param y y position; +y is forward, -y is backwards
+     * @param endDegrees the degrees the robot is facing from the original starting position from start of opmode
+     * @param power power level for the motors
+     */
     public void driveToRelative(double x, double y,
                                 double endDegrees,
                                 double power) {
@@ -359,20 +392,14 @@ public class DriveTrain {
         }
     }
 
-    // Overloaded method for driveToRelative with custom PID values
-    public void driveToRelative(double x, double y,
-                                double endDegrees,
-                                double power,
-                                double kpl, double kil, double kdl,
-                                double kpr, double kir, double kdr) {
-        try {
-            driveToRelative(x, y, endDegrees, power, false, kpl, kil, kdl, kpr, kir, kdr);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    // Field centric drive to a specific field position (x, y) with a target heading (endDegrees).
+    /**
+     * Robot drives to a specific coordinate based upon its starting position in the opmod
+     * @param x x position; +x is to the right of the robot, -x is to the left
+     * @param y y position; +y is forward, -y is backwards
+     * @param endDegrees the degrees the robot is facing from the original starting position from start of opmode
+     * @param power power level for the motors
+     * @param isRed inverts x and endDegrees for red-side play
+     */
     public void driveToFieldCentric(double x, double y,
                                     double endDegrees,
                                     double power,
@@ -389,14 +416,33 @@ public class DriveTrain {
         }
     }
 
-    // Overloaded method for driveToFieldCentric with default isRed = false
+    /**
+     * Robot drives to a specific coordinate based upon its starting position in the opmod
+     * @param x x position; +x is to the right of the robot, -x is to the left
+     * @param y y position; +y is forward, -y is backwards
+     * @param endDegrees the degrees the robot is facing from the original starting position from start of opmode
+     * @param power power level for the motors
+     */
     public void driveToFieldCentric(double x, double y,
                                     double endDegrees,
                                     double power) {
         driveToFieldCentric(x, y, endDegrees, power, false);
     }
 
-    // Overloaded method for driveToFieldCentric with custom PID values
+    /**
+     * Robot drives to a specific coordinate based upon its starting position in the opmod
+     * @param x x position; +x is to the right of the robot, -x is to the left
+     * @param y y position; +y is forward, -y is backwards
+     * @param endDegrees the degrees the robot is facing from the original starting position from start of opmode
+     * @param power power level for the motors
+     * @param isRed inverts x and endDegrees for red-side play
+     * @param kpl linear proportional variable
+     * @param kil linear integral variable
+     * @param kdl linear derivative variable
+     * @param kpr rotation proportional variable
+     * @param kir rotation integral variable
+     * @param kdr rotation derivative variable
+     */
     public void driveToFieldCentric(double x, double y,
                                     double endDegrees,
                                     double power,
@@ -415,7 +461,19 @@ public class DriveTrain {
         }
     }
 
-    // Overloaded method for driveToFieldCentric with custom PID values and isRed = false
+    /**
+     * Robot drives to a specific coordinate based upon its starting position in the opmod
+     * @param x x position; +x is to the right of the robot, -x is to the left
+     * @param y y position; +y is forward, -y is backwards
+     * @param endDegrees the degrees the robot is facing from the original starting position from start of opmode
+     * @param power power level for the motors
+     * @param kpl linear proportional variable
+     * @param kil linear integral variable
+     * @param kdl linear derivative variable
+     * @param kpr rotation proportional variable
+     * @param kir rotation integral variable
+     * @param kdr rotation derivative variable
+     */
     public void driveToFieldCentric(double x, double y,
                                     double endDegrees,
                                     double power,
@@ -446,7 +504,7 @@ public class DriveTrain {
         return powerScale;
     }
 
-    // old DriveTrain code
+    /// old DriveTrain code
     /**
      * Rotates the robot in place by a relative angle (positive = clockwise, negative = counterclockwise).
      * Uses PID control for smooth and accurate turns.

@@ -9,20 +9,55 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 /// Interface for using DcMotorEx as shooter motors
 public interface ShooterI {
 
+    /**
+     * set motor mode
+     * @param mode
+     * usually RUN_USING_ENCODER
+     */
     void setMode(DcMotor.RunMode mode);
 
+    /**
+     * sets how the motor behaves at power level 0.0
+     * @param behavior
+     * almost always set to BRAKE
+     */
     void setZeroPowerBehavior(DcMotor.ZeroPowerBehavior behavior);
 
+    /**
+     * reverses or forwards the direction of the motor
+     * @param direction
+     * REVERSE or FORWARD
+     */
     void setDirection(DcMotorSimple.Direction direction);
 
+    /**
+     * set PID values for motor, f defaults to 12
+     * @param kp
+     * proportional for slowing down to reach desired velocity
+     * @param ki
+     * integral for keeping motor at steady velocity
+     * @param kd
+     * derivative for reaching set point accurately
+     */
     void setPIDValues(double kp, double ki, double kd);
 
+    /**
+     * set PID values for motor, f defaults to 12
+     * @param kp
+     * proportional for slowing down to reach desired velocity
+     * @param ki
+     * integral for keeping motor at steady velocity
+     * @param kd
+     * derivative for reaching set point accurately
+     * @param kf
+     *  feed-forward for calculating voltage in GoBilda motors
+     */
     void setPIDFValues(double kp, double ki, double kd, double kf);
 
     /**
      * sets the velocity the motor defaults to
-     * velocity defaults to ticks per second
      * @param velocity
+     * velocity defaults to ticks per second
      */
     void setDefaultVelocity(double velocity);
 
@@ -30,8 +65,14 @@ public interface ShooterI {
      * sets the velocity the motor defaults to with desired angle unit rate
      * @param velocity
      * @param unit
+     * DEGREES or RADIANS
      */
     void setDefaultVelocity(double velocity, AngleUnit unit);
+
+    /**
+     * @return default velocity
+     */
+    double getDefaultVelocity();
 
     /**
      * sets the motor to default velocity
@@ -45,20 +86,28 @@ public interface ShooterI {
 
     /**
      * sets the velocity of the motor
-     * velocity defaults to ticks per second
      * @param velocity
+     * velocity defaults to ticks per second
      */
     void setVelocity(double velocity);
 
     /**
-     * sets the velocity of the motor
-     * with desired angle unit rate
+     * sets the velocity of the motor with desired angle unit rate
      * @param velocity
      * @param unit
+     * DEGREES or RADIANS
      */
     void setVelocity(double velocity, AngleUnit unit);
 
+    /**
+     * @return velocity off encoders
+     */
     double getVelocity();
 
+    /**
+     * @param unit
+     * DEGREES or RADIANS
+     * @return velocity off encoders with desired angle rate
+     */
     double getVelocity(AngleUnit unit);
 }

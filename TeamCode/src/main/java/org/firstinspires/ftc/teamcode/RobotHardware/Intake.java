@@ -14,7 +14,7 @@ public class Intake implements IntakeI {
     public final CRServo leftServo;
 
     // default power the intake runs at
-    double power = 0.9; // I believe the code does not allow for 1.0 or -1.0 for some reason so it defaults to 0.9
+    double power = 0.9; // I believe the code does not allow for 1.0 or -1.0 for some reason so it defaults to 0.9, at least for servos
 
     public Intake(HardwareMap hardwareMap) {
         rightServo = hardwareMap.get(CRServo.class, "right servo");
@@ -26,14 +26,23 @@ public class Intake implements IntakeI {
         this.power = power;
     }
 
+    /**
+     * @return set power
+     */
     @Override
     public double getSetPower() {
-        return power;
+        return this.power;
     }
 
+    /**
+     * @return power from encoders
+     */
     public double getRightPower() {
         return rightServo.getPower();
     }
+    /**
+     * @return power from encoders
+     */
     public double getLeftPower() {
         return leftServo.getPower();
     }

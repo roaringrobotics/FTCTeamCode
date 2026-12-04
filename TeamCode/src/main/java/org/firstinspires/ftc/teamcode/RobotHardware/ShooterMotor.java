@@ -68,6 +68,11 @@ public class ShooterMotor implements ShooterI {
     }
 
     @Override
+    public double getDefaultVelocity() {
+        return this.velocity;
+    }
+
+    @Override
     public void start() {
         if (angularRate == AngularRate.TICKS_PER_SECOND)
             shooter.setVelocity(velocity);

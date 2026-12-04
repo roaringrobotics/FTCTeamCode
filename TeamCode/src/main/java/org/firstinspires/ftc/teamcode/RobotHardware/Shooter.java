@@ -71,46 +71,45 @@ public class Shooter {
     }
 
     /// start nectar shooter at default velocity
-    public void startNectarShooter() {
+    public void startNectar() {
         nectarIntake.start();
         nectarShooter.start();
     }
     /// start pollen shooter at default velocity
-    public void startPollenShooter() {
+    public void startPollen() {
         pollenIntake.start();
         pollenShooter.start();
     }
 
     /// set nectar shooter to a specific velocity
-    public void setNectarShooter(double velocity) {
+    public void setNectar(double velocity) {
         nectarIntake.setVelocity(velocity);
         nectarShooter.setVelocity(velocity);
     }
     /// set nectar shooter to a specific velocity at desired angle rate
-    public void setNectarShooter(double velocity, AngleUnit unit) {
+    public void setNectar(double velocity, AngleUnit unit) {
         nectarIntake.setVelocity(velocity, unit);
         nectarShooter.setVelocity(velocity, unit);
     }
 
     /// set nectar shooter to a specific velocity
-    public void setPollenShooter(double velocity) {
+    public void setPollen(double velocity) {
         pollenIntake.setVelocity(velocity);
         pollenShooter.setVelocity(velocity);
     }
     /// set nectar shooter to a specific velocity at desired angle rate
-    public void setPollenShooter(double velocity, AngleUnit unit) {
+    public void setPollen(double velocity, AngleUnit unit) {
         pollenIntake.setVelocity(velocity, unit);
         pollenShooter.setVelocity(velocity, unit);
     }
 
-
     /// stop nectar shooter
-    public void stopNectarShooter() {
+    public void stopNectar() {
         nectarIntake.stop();
         nectarShooter.stop();
     }
     /// stop pollen shooter
-    public void stopPollenShooter() {
+    public void stopPollen() {
         pollenIntake.stop();
         pollenShooter.stop();
     }
