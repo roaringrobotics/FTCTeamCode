@@ -23,17 +23,26 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
     @TeleOp
     public class TeleOpBiobuzz extends LinearOpMode {
         private DriveTrain driveTrain;
+        private Intake intake;
+        private Shooter shooter;
+        private PinpointImpl imu;
+
         FtcDashboard dashboard = FtcDashboard.getInstance();
         Telemetry dashboardTelemetry = dashboard.getTelemetry();
-        private PinpointImpl imu;
+
+
+        float deadZone = 0.35F;
+
         public void runOpMode() throws InterruptedException {
             driveTrain = new DriveTrain(hardwareMap);
+            intake = new Intake(hardwareMap);
+            shooter = new Shooter(hardwareMap);
+
             imu = new PinpointImpl(hardwareMap);
             imu.reset();
-            waitForStart();
-            driveTrain.driveToFieldCentric(0, 12, 90, 0.5);
-            imu.reset();
             sleep(300);
+            waitForStart();
+
             while (opModeIsActive()) {
                 double fieldX = gamepad1.left_stick_x;
                 double fieldY = gamepad1.left_stick_y;
@@ -45,6 +54,22 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
                 if (gamepad1.options) {
                     imu.reset();
                 }
+
+                if (gamepad2.x)
+                    intake.outtake();
+                else if (gamepad2.b)
+                    intake.intake();
+                else
+                    intake.stop();
+
+                if (gamepad2.left_trigger > deadZone)
+                    shooter.startPollen();
+                else
+                    shooter.stopPollen();
+                if (gamepad2.right_trigger > deadZone)
+                    shooter.startNectar();
+                else
+                    shooter.stopNectar();
             }
         }
 }
