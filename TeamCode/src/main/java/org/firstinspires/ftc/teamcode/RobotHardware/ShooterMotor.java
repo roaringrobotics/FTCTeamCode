@@ -77,6 +77,10 @@ public class ShooterMotor implements ShooterI {
             shooter.setVelocity(velocity, AngleUnit.RADIANS);
     }
 
+    public void stop() {
+        shooter.setVelocity(0.0);
+    }
+
     @Override
     public void setVelocity(double velocity) {
         shooter.setVelocity(velocity);

@@ -71,10 +71,10 @@ public class ShooterMotorTest extends LinearOpMode {
             telemetry.update();
 
             // Working PID values for each shooter motor
-            shooter.setPidNectarShooterValues(350.0, 1.0, 1.0);
-            shooter.setPidNectarIntakeValues(1.0, 2.0, 5.0);
-            shooter.setPidPollenShooterValues(1.0, 10.0, 0.0);
-            shooter.setPidPollenIntakeValues(150.0, 2.0, 0.0);
+            shooter.nectarShooter.setPIDValues(350.0, 1.0, 1.0);
+            shooter.nectarIntake.setPIDValues(1.0, 2.0, 5.0);
+            shooter.pollenShooter.setPIDValues(1.0, 10.0, 0.0);
+            shooter.pollenIntake.setPIDValues(150.0, 2.0, 0.0);
         }
 
         // Start autonomous
@@ -100,8 +100,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //            dashboardTelemetry.update();
 //        }
         while (!isStopRequested()) {
-            shooter.startPollenShooterMotor(1130);
-            shooter.startPollenIntakeMotor(1130);
+            shooter.startPollenShooter();
+            shooter.startNectarShooter();
 //            if (gamepad2.right_bumper) {
 //                shooter.startShooterMotor(-45);
 //                shooter.startIntakeMotor(45);
@@ -116,8 +116,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //                shooter.startShooterMotor(0);
 //                shooter.startIntakeMotor(0);
 //            }
-            dashboardTelemetry.addData("Shooter Motor", shooter.getPollenShooterVelocity());
-            dashboardTelemetry.addData("Intake Motor", shooter.getPollenIntakeVelocity());
+            dashboardTelemetry.addData("Shooter Motor", shooter.pollenShooter.getVelocity());
+            dashboardTelemetry.addData("Intake Motor", shooter.pollenIntake.getVelocity());
             dashboardTelemetry.update();
         }
     }

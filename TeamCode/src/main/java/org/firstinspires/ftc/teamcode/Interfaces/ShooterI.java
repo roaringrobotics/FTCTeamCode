@@ -39,6 +39,11 @@ public interface ShooterI {
     void start();
 
     /**
+     * stops the motors
+     */
+    void stop();
+
+    /**
      * sets the velocity of the motor
      * velocity defaults to ticks per second
      * @param velocity
