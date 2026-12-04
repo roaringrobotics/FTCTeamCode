@@ -10,7 +10,6 @@ import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Interfaces.ImuPositionI;
 
 // ImuPostionWrapper implementation for GoBilda Pinpoint computer.
-
 public class PinpointImpl implements ImuPositionI {
     private final GoBildaPinpointDriver pp;
 

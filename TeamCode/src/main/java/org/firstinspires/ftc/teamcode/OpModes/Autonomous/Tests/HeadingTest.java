@@ -45,7 +45,7 @@ public class HeadingTest extends LinearOpMode {
         driveTrain = new DriveTrain(hardwareMap);
         imu = new PinpointImpl(hardwareMap);
         intake = new Intake(hardwareMap);
-        shooter = new Shooter(hardwareMap, log);
+        shooter = new Shooter(hardwareMap);
 
         PowerRampController rampDrive = new PowerRampController(
                 .1,

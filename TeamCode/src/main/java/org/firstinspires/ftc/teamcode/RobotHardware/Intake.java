@@ -1,57 +1,58 @@
 // java
 package org.firstinspires.ftc.teamcode.RobotHardware;
 
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.ServoImpl;
 
-public class Intake {
+import org.firstinspires.ftc.teamcode.Interfaces.IntakeI;
 
-    private final DcMotor motor;
+public class Intake implements IntakeI {
+    public final CRServo rightServo;
+    public final CRServo leftServo;
 
-    // Default constructor uses device name "intakeMotor"
+    // default power the intake runs at
+    double power = 0.9; // I believe the code does not allow for 1.0 or -1.0 for some reason so it defaults to 0.9
+
     public Intake(HardwareMap hardwareMap) {
-        this(hardwareMap, "intake1");
+        rightServo = hardwareMap.get(CRServo.class, "right servo");
+        leftServo = hardwareMap.get(CRServo.class, "left servo");
     }
 
-    // Constructor allowing a custom device name
-    public Intake(HardwareMap hardwareMap, String deviceName) {
-        motor = hardwareMap.get(DcMotor.class, deviceName);
-
-        // Default configuration: no direction reversal here (change if needed)
-        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-    }
-
+    @Override
     public void setPower(double power) {
-        motor.setPower(power);
+        this.power = power;
     }
 
-    public double getPower() {
-        return motor.getPower();
+    @Override
+    public double getSetPower() {
+        return power;
     }
 
+    public double getRightPower() {
+        return rightServo.getPower();
+    }
+    public double getLeftPower() {
+        return leftServo.getPower();
+    }
+
+    @Override
+    public void intake() {
+        rightServo.setPower(power);
+        leftServo.setPower(power);
+    }
+
+    @Override
+    public void outtake() {
+        rightServo.setPower(-power);
+        leftServo.setPower(-power);
+    }
+
+    @Override
     public void stop() {
-        setPower(0.0);
+        rightServo.setPower(0.0);
+        leftServo.setPower(0.0);
     }
-
-    public void setZeroPowerBehavior(DcMotor.ZeroPowerBehavior behavior) {
-        motor.setZeroPowerBehavior(behavior);
-    }
-
-    public void setDirection(DcMotorSimple.Direction direction) {
-        motor.setDirection(direction);
-    }
-
-    public void setRunMode(DcMotor.RunMode mode) {
-        motor.setMode(mode);
-    }
-
-    public void startIntake() {
-        setPower(-1.0);
-    }
-    public void stopIntake() {
-        setPower(0.0);
-    }
-    public void reverseIntake(){setPower(1.0);}
 }

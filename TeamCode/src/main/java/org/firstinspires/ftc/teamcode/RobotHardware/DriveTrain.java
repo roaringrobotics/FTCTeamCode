@@ -43,7 +43,6 @@ public class DriveTrain {
 
     public DriveTrain(HardwareMap hardwareMap)
     {
-
         // Drive Motors
         // Names need to match configuration on driver hub
         frontLeft = hardwareMap.dcMotor.get("frontLeft");
@@ -54,6 +53,7 @@ public class DriveTrain {
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

@@ -14,10 +14,13 @@ public interface ImuPositionI {
 
     // Get heading in degrees.
     double getHeading(AngleUnit units);
+
     // Get Y position in inches.  +Y is forward -Y is backward relative to robot.
     double getPosY();
-    // Get X position in inches.  +X is left -X is right relative to robot.
+
+    // Get X position in inches.  +X is right -X is left relative to robot.
     double getPosX();
+
     // Called to read information from hardware if needed.
     // Users of ImuPositionWrapper should always call this before reading new values.
     void update();

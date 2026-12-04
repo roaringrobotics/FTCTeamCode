@@ -1,16 +1,8 @@
-package org.firstinspires.ftc.teamcode.OpModes.TeleOp;
-import com.acmerobotics.dashboard.FtcDashboard;
+package org.firstinspires.ftc.teamcode.OpModes.TeleOp.Tests;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Implementations.AndroidLog;
-import org.firstinspires.ftc.teamcode.Implementations.SystemTimeSource;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
-import org.firstinspires.ftc.teamcode.RobotHardware.Hardware;
-
-import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
-import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
 @TeleOp(group = "Test")
 public class MotorTest extends LinearOpMode {

@@ -1,12 +1,10 @@
-package org.firstinspires.ftc.teamcode.OpModes.TeleOp;
+package org.firstinspires.ftc.teamcode.OpModes.TeleOp.Tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
 import org.firstinspires.ftc.teamcode.RobotHardware.VelocityTestHardware;
 
-//@TeleOp
 public class VelocitySysTest extends OpMode {
 
     private VelocityTestHardware shooter;
@@ -43,12 +41,12 @@ public class VelocitySysTest extends OpMode {
             shooter.stopFeed();
         }
         if (gamepad1.right_trigger > 0.5) {
-            intake.startIntake();
+            intake.intake();
         } else {
-            intake.stopIntake();
+            intake.stop();
         }
         if (gamepad1.left_trigger > 0.5){
-            intake.reverseIntake();
+            intake.outtake();
         }
 
 

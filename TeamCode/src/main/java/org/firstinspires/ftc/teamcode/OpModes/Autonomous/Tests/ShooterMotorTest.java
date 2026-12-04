@@ -21,7 +21,7 @@ public class ShooterMotorTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        shooter = new Shooter(hardwareMap, log);
+        shooter = new Shooter(hardwareMap);
 
         PID pid = new PID(0.5, 0, 0);
         PID pidRotate = new PID(0.02, 0, 0);
@@ -100,8 +100,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //            dashboardTelemetry.update();
 //        }
         while (!isStopRequested()) {
-            shooter.startPollenShooter(1130);
-            shooter.startPollenIntake(1130);
+            shooter.startPollenShooterMotor(1130);
+            shooter.startPollenIntakeMotor(1130);
 //            if (gamepad2.right_bumper) {
 //                shooter.startShooterMotor(-45);
 //                shooter.startIntakeMotor(45);
