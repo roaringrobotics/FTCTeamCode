@@ -37,8 +37,8 @@ public class Shooter {
 
     public Shooter(HardwareMap hardwareMap, AndroidLog logIn) {
         // Nectar shooter set
-        nectarIntakeMotor = hardwareMap.get(DcMotorEx.class, "Nectar Intake");
-        nectarShooterMotor = hardwareMap.get(DcMotorEx.class, "Nectar Shooter");
+        nectarIntakeMotor = hardwareMap.get(DcMotorEx.class, "nectar intake");
+        nectarShooterMotor = hardwareMap.get(DcMotorEx.class, "nectar shooter");
         
         // Pollen shooter set
         pollenIntakeMotor = hardwareMap.get(DcMotorEx.class, "pollen intake");
@@ -51,16 +51,25 @@ public class Shooter {
         //blackServo = hardwareMap.get(CRServo.class, "blackServo");
 
         // Reverse intake motor to match shooter motor
-        nectarIntakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        nectarShooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        pollenShooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+
         // Default to BRAKE when power is zero
         nectarIntakeMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         nectarShooterMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        pollenIntakeMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        pollenShooterMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         // Reset encoder counts first (optional but recommended)
         nectarIntakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         nectarShooterMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        pollenIntakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        pollenShooterMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         // Switch to RUN_USING_ENCODER mode
         nectarIntakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         nectarShooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        pollenIntakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        pollenShooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     public void updateKinematics(long currentTime) {
@@ -84,16 +93,32 @@ public class Shooter {
         //intakeMotor.setVelocity(velocity);
         nectarIntakeMotor.setVelocity(velocity);
     }
+    public void startPollenIntakeMotor(double velocity) {
+//        velocity /= RPM_PER_TICKS;
+        //intakeMotor.setVelocity(velocity);
+        pollenIntakeMotor.setVelocity(velocity);
+    }
     public void startNectarIntakeMotor(double velocity, AngleUnit unit) {
         nectarIntakeMotor.setVelocity(velocity, unit);
+    }
+    public void startPollenIntakeMotor(double velocity, AngleUnit unit) {
+        pollenIntakeMotor.setVelocity(velocity, unit);
     }
     public void startNectarShooter(double velocity) {
         nectarIntakeMotor.setVelocity(velocity);
         nectarShooterMotor.setVelocity(velocity);
     }
+    public void startPollenShooter(double velocity) {
+        pollenIntakeMotor.setVelocity(velocity);
+        pollenShooterMotor.setVelocity(velocity);
+    }
     public void stopNectarShooterMotor() {
         nectarIntakeMotor.setVelocity(0.0);
         nectarShooterMotor.setVelocity(0.0);
+    }
+    public void stopPollenShooterMotor() {
+        pollenIntakeMotor.setVelocity(0.0);
+        pollenShooterMotor.setVelocity(0.0);
     }
 
     public double getNectarIntakeMotorVelocity() {

@@ -11,13 +11,14 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
-@Autonomous(name = "Shooter Motor", group = "Test")
+@Autonomous(name = "Shooter Motor Test", group = "Test")
 public class ShooterMotorTest extends LinearOpMode {
     private Shooter shooter;
     private final AndroidLog log = new AndroidLog();
 
     FtcDashboard dashboard = FtcDashboard.getInstance();
     Telemetry dashboardTelemetry = dashboard.getTelemetry();
+
     @Override
     public void runOpMode() {
         shooter = new Shooter(hardwareMap, log);
@@ -76,12 +77,35 @@ public class ShooterMotorTest extends LinearOpMode {
             telemetry.update();
             shooter.setPidNectarShooterValues(kps, kis, kds);
             shooter.setPidNectarIntakeValues(kpi, kii, kdi);
+            shooter.setPidPollenShooterValues(kps, kis, kds);
+            shooter.setPidPollenIntakeValues(kpi, kii, kdi);
         }
 
         // Start autonomous
+//        while (!isStopRequested()) {
+//            shooter.startNectarShooter(1100);
+//            shooter.startNectarIntakeMotor(1100);
+////            if (gamepad2.right_bumper) {
+////                shooter.startShooterMotor(-45);
+////                shooter.startIntakeMotor(45);
+////            }
+////            else if (gamepad2.right_trigger > 0.25) {
+////                shooter.startIntakeMotor(45);
+////            }
+////            else if (gamepad2.left_trigger > 0.25) {
+////                shooter.startShooterMotor(-45);
+////            }
+////            else {
+////                shooter.startShooterMotor(0);
+////                shooter.startIntakeMotor(0);
+////            }
+//            dashboardTelemetry.addData("Shooter Motor", shooter.getNectarShooterMotorVelocity());
+//            dashboardTelemetry.addData("Intake Motor", shooter.getNectarIntakeMotorVelocity());
+//            dashboardTelemetry.update();
+//        }
         while (!isStopRequested()) {
-            shooter.startNectarShooter(1100);
-            shooter.startNectarIntakeMotor(1100);
+            shooter.startPollenShooter(1130);
+            shooter.startPollenIntakeMotor(1130);
 //            if (gamepad2.right_bumper) {
 //                shooter.startShooterMotor(-45);
 //                shooter.startIntakeMotor(45);
@@ -96,8 +120,8 @@ public class ShooterMotorTest extends LinearOpMode {
 //                shooter.startShooterMotor(0);
 //                shooter.startIntakeMotor(0);
 //            }
-            dashboardTelemetry.addData("Shooter Motor", shooter.getNectarShooterMotorVelocity());
-            dashboardTelemetry.addData("Intake Motor", shooter.getNectarIntakeMotorVelocity());
+            dashboardTelemetry.addData("Shooter Motor", shooter.getPollenShooterMotorVelocity());
+            dashboardTelemetry.addData("Intake Motor", shooter.getPollenIntakeMotorVelocity());
             dashboardTelemetry.update();
         }
     }
