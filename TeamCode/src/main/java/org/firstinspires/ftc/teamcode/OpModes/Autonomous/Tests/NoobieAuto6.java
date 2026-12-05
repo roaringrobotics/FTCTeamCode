@@ -13,7 +13,6 @@ public class NoobieAuto6 extends LinearOpMode {
     private final ElapsedTime stateTimer = new ElapsedTime();
     @Override
     public void runOpMode() throws InterruptedException {
-
         driveTrain = new DriveTrain(hardwareMap);
         boolean isRed = false;
         String team;
