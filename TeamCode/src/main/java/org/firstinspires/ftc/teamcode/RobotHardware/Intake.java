@@ -47,18 +47,27 @@ public class Intake implements IntakeI {
         return leftServo.getPower();
     }
 
+    /**
+     * intake items
+     */
     @Override
     public void intake() {
         rightServo.setPower(power);
         leftServo.setPower(power);
     }
 
+    /**
+     * remove items
+     */
     @Override
     public void outtake() {
         rightServo.setPower(-power);
         leftServo.setPower(-power);
     }
 
+    /**
+     * stop intaking or outtaking
+     */
     @Override
     public void stop() {
         rightServo.setPower(0.0);

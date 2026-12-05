@@ -26,12 +26,10 @@ public class SingleController extends LinearOpMode {
     private Intake intake;
     private Shooter shooter;
     private PinpointImpl imu;
+    float deadZone = 0.35F;
 
     FtcDashboard dashboard = FtcDashboard.getInstance();
     Telemetry dashboardTelemetry = dashboard.getTelemetry();
-
-
-    float deadZone = 0.35F;
 
     public void runOpMode() throws InterruptedException {
         driveTrain = new DriveTrain(hardwareMap);

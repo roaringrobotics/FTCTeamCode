@@ -126,12 +126,15 @@ public class DriveTrain {
      * Teleop program for driving the robot relative to the robot
      * @param robotX left and right inputs on a joystick
      * @param robotY up and down inputs on a joystick
-     * @param rightStickX left and right inputs on other joystick
+     * @param rightStickX left and right inputs on other joystick to rotate the robot
      * @param powerScale speed of the robot (defined by powerScaler usually)
      */
     public void driveRobotCentric(double robotX, double robotY,
-                                  double rightStickX, // rightStickX rotates the robot
+                                  double rightStickX,
                                   double powerScale){
+        // These values need to be opposite
+        robotY = -robotY;
+        robotX = -robotX;
 
         double vectorSum = Math.abs(robotX) + Math.abs(robotY) + Math.abs(rightStickX);
         double denom = Math.max(vectorSum, 1.0);
@@ -147,6 +150,13 @@ public class DriveTrain {
         setFrontRightPower(backRightPower * powerScale);
     }
 
+    /**
+     * Teleop program for driving the robot field centric
+     * @param fieldX field x inputs
+     * @param fieldY field y inputs
+     * @param rightStickX left and right inputs on other joystick
+     * @param powerScale speed of the robot (defined by powerScaler usually)
+     */
     public void driveFieldCentric(double fieldX, double fieldY,
                                   double rightStickX, // rightStickX rotates the robot
                                   double powerScale) {
