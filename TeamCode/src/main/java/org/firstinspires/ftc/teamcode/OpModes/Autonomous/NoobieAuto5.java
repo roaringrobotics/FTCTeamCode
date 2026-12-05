@@ -1,21 +1,24 @@
-package org.firstinspires.ftc.teamcode.OpModes.Autonomous.Tests;
+package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
+import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
 
-@Autonomous(name = "NoobieAuto6", group = "Test")
-public class NoobieAuto6 extends LinearOpMode {
-
+@Autonomous(name = "NoobieAuto5", group = "Test")
+public class NoobieAuto5 extends LinearOpMode {
     private DriveTrain driveTrain;
+    private PinpointImpl imu;
     private final ElapsedTime stateTimer = new ElapsedTime();
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() throws InterruptedException{
         driveTrain = new DriveTrain(hardwareMap);
+        imu = new PinpointImpl(hardwareMap);
         boolean isRed = false;
         String team;
+        imu.reset();
         while (!isStarted() && !isStopRequested()) {
             telemetry.addData("Status", "Initialized");
 
@@ -32,17 +35,17 @@ public class NoobieAuto6 extends LinearOpMode {
             telemetry.update();
             idle();
         }
-
         stateTimer.reset();
         telemetry.addData("Status", "Started");
         telemetry.update();
-        // Start autonomous
+        //set power level
         double power = 0.5;
-        driveTrain.driveToFieldCentric(-24, 0, 90, power);
-        //shoot here
+        // start autonomous movement
+        driveTrain.driveToFieldCentric(18, 17, 0, power);
         sleep(5000);
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(3, 3, 0, power);
-        driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
+        driveTrain.driveToFieldCentric(-7, 17, 0, power);
+        driveTrain.driveToFieldCentric(-7,99, 0, power);
+        driveTrain.driveToFieldCentric(-28, 99,-90, power);
     }
+
 }
