@@ -47,6 +47,10 @@ public class IntakeTest extends LinearOpMode {
                 shooter.startNectar();
             else
                 shooter.stopNectar();
+
+            dashboardTelemetry.addData("Left Intake Power", intake.getLeftPower());
+            dashboardTelemetry.addData("Right Intake Power", intake.getRightPower());
+            dashboardTelemetry.update();
         }
     }
 }

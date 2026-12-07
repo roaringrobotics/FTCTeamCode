@@ -19,6 +19,8 @@ public class Intake implements IntakeI {
     public Intake(HardwareMap hardwareMap) {
         rightServo = hardwareMap.get(CRServo.class, "right servo");
         leftServo = hardwareMap.get(CRServo.class, "left servo");
+
+        leftServo.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     @Override
@@ -46,6 +48,8 @@ public class Intake implements IntakeI {
     public double getLeftPower() {
         return leftServo.getPower();
     }
+    // def name_of_function(arguments):
+    //      put code here
 
     /**
      * intake items
