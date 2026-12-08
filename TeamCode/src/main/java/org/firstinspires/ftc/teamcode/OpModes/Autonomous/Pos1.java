@@ -1,0 +1,42 @@
+package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import org.firstinspires.ftc.teamcode.OpModes.OpModeUtil;
+
+import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
+import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
+
+@Autonomous(name = "Position 1")
+public class Pos1 extends LinearOpMode {
+    private final ElapsedTime stateTimer = new ElapsedTime();
+    private OpModeUtil util = new OpModeUtil();
+
+    @Override
+    public void runOpMode() throws InterruptedException {
+        DriveTrain driveTrain = new DriveTrain(hardwareMap);
+        Shooter shooter = new Shooter(hardwareMap);
+        boolean isRed = false;
+        driveTrain.imu.reset();
+        sleep(500); // gives time for the imu to fully reset
+        while (!isStarted() && !isStopRequested()) {
+            isRed = util.switchSide(gamepad1.optionsWasReleased());
+            util.displaySide(gamepad1.optionsWasReleased());
+            idle();
+        }
+
+        stateTimer.reset();
+        telemetry.addData("Status", "Started");
+        //set power level
+        double power = 0.5;
+        // start autonomous movement
+        driveTrain.driveToFieldCentric(0, 20, -33.15, power, isRed);
+        driveTrain.imu.reset();
+        sleep(500);
+        driveTrain.driveToFieldCentric(6.25, 107.75, -180, power, isRed);
+        // guessing shooting goes here
+        while (stateTimer.milliseconds() < 5000)
+            shooter.startShooters();
+    }
+}

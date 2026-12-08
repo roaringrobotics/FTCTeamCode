@@ -69,7 +69,7 @@ public class ShooterMotor implements ShooterI {
 
     @Override
     public double getDefaultVelocity() {
-        return this.velocity;
+        return velocity;
     }
 
     @Override

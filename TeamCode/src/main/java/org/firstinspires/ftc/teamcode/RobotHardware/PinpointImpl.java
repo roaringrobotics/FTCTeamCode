@@ -9,7 +9,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Interfaces.ImuPositionI;
 
-// ImuPostionWrapper implementation for GoBilda Pinpoint computer.
+/**
+ * ImuPostionWrapper implementation for GoBilda Pinpoint computer.
+ * You should be able to use the imu built into the DriveTrain class rather than using this class separately.
+ */
 public class PinpointImpl implements ImuPositionI {
     private final GoBildaPinpointDriver pp;
 
@@ -53,6 +56,7 @@ public class PinpointImpl implements ImuPositionI {
         return pp.getPosX () * Constants.mmToInch;
     }
 
+    /// call this function anytime we need new information
     @Override
     public void update() {
         pp.update();

@@ -5,11 +5,10 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
-import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
 
+@Autonomous(name = "Position 6")
+public class Pos6 extends LinearOpMode {
 
-@Autonomous(name = "NoobieAuto", group = "Test")
-public class NoobieAuto extends LinearOpMode {
     private DriveTrain driveTrain;
     private final ElapsedTime stateTimer = new ElapsedTime();
     @Override
@@ -39,8 +38,7 @@ public class NoobieAuto extends LinearOpMode {
         telemetry.update();
         // Start autonomous
         double power = 0.5;
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(63.5, 48, 90, power);
+        driveTrain.driveToFieldCentric(-24, 0, 90, power);
         //shoot here
         sleep(5000);
         driveTrain.driveToFieldCentric(63.5, 24, 90, power);

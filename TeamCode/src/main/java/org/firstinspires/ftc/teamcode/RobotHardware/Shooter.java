@@ -109,6 +109,14 @@ public class Shooter {
     }
 
     /**
+     * start both pollen and nectar shooters at default velocity
+     */
+    public void startShooters() {
+        startNectar();
+        startPollen();
+    }
+
+    /**
      * set nectar shooter to a specific velocity
      * @param velocity velocity of the motor in ticks per second
      */
@@ -147,6 +155,24 @@ public class Shooter {
     }
 
     /**
+     * set pollen and nectar shooters to a specific velocity
+     * @param velocity velocity of the motors in ticks per second
+     */
+    public void setShooters(double velocity) {
+        setNectar(velocity);
+        setPollen(velocity);
+    }
+
+    /**
+     * set pollen and nectar shooters to a specific velocity at a desired angle rate
+     * @param velocity velocity of the motors in ticks per second
+     * @param unit degrees or radians per second
+     */
+    public void setShooters(double velocity, AngleUnit unit) {
+        setNectar(velocity, unit);
+        setPollen(velocity, unit);
+    }
+    /**
      * stop nectar shooter
      */
     public void stopNectar() {
@@ -160,6 +186,14 @@ public class Shooter {
     public void stopPollen() {
         pollenIntake.stop();
         pollenShooter.stop();
+    }
+
+    /**
+     * stop pollen and nectar shooters
+     */
+    public void stopShooters() {
+        stopNectar();
+        stopPollen();
     }
 
     /// optimize shooter WIP

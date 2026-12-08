@@ -5,22 +5,18 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
-import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
 
-@Autonomous(name = "NoobieAuto1", group = "Test")
-public class NoobieAuto1 extends LinearOpMode {
-    private DriveTrain driveTrain;
-    private PinpointImpl imu;
+// This class had no position number, so it is marked as two for now
+@Autonomous(name = "Position 2")
+public class Pos2 extends LinearOpMode {
     private final ElapsedTime stateTimer = new ElapsedTime();
+    boolean isRed = false;
 
     @Override
     public void runOpMode() throws InterruptedException {
-        driveTrain = new DriveTrain(hardwareMap);
-        imu = new PinpointImpl(hardwareMap);
-        boolean isRed = false;
+        DriveTrain driveTrain = new DriveTrain(hardwareMap);
+
         String team;
-        imu.reset();
-        sleep(500);
         while (!isStarted() && !isStopRequested()) {
             telemetry.addData("Status", "Initialized");
 
@@ -35,18 +31,22 @@ public class NoobieAuto1 extends LinearOpMode {
 
             telemetry.addData("Side", team);
             telemetry.update();
-            telemetry.update();
             idle();
         }
+
         stateTimer.reset();
         telemetry.addData("Status", "Started");
-        //set power level
+        telemetry.update();
+
+        // Start autonomous
         double power = 0.5;
-        // start autonomous movement
-        driveTrain.driveToFieldCentric(0, 20, -33.15, power);
-        imu.reset();
-        sleep(500);
-        driveTrain.driveToFieldCentric(6.25, 107.75, -180, power);
+        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
+        driveTrain.driveToFieldCentric(63.5, 48, 90, power);
+
+
         sleep(5000);
+        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
+        driveTrain.driveToFieldCentric(3, 3, 0, power);
+        driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
     }
 }
