@@ -54,70 +54,119 @@ public class Shooter {
         pollenShooter.setDefaultVelocity(1130);
     }
 
-    /// set default velocity for nectar shooter
+    /**
+     * set default velocity for nectar shooter
+     * @param velocity velocity of the motor in ticks per second
+     */
     public void setNectarDefaultVelocity(double velocity) {
         nectarIntake.setDefaultVelocity(velocity);
         nectarShooter.setDefaultVelocity(velocity);
     }
-    /// set default velocity for nectar shooter at desired angle rate
+
+    /**
+     * set default velocity for nectar shooter at desired angle rate
+     * @param velocity velocity of the motor at desired angle rate
+     * @param unit degrees or radians per second
+     */
     public void setNectarDefaultVelocity(double velocity, AngleUnit unit) {
         nectarIntake.setDefaultVelocity(velocity, unit);
         nectarShooter.setDefaultVelocity(velocity, unit);
     }
 
-    /// set default velocity for pollen shooter
+    /**
+     * set default velocity for pollen shooter
+     * @param velocity velocity of the motor in ticks per second
+     */
     public void setPollenDefaultVelocity(double velocity) {
         pollenIntake.setDefaultVelocity(velocity);
         pollenShooter.setDefaultVelocity(velocity);
     }
-    /// set default velocity for nectar shooter at desired angle rate
+
+    /**
+     * set default velocity for pollen shooter at desired angle rate
+     * @param velocity velocity of the motor at desired angle rate
+     * @param unit degrees or radians per second
+     */
     public void setPollenDefaultVelocity(double velocity, AngleUnit unit) {
         pollenIntake.setDefaultVelocity(velocity, unit);
         pollenShooter.setDefaultVelocity(velocity, unit);
     }
 
-    /// start nectar shooter at default velocity
+    /**
+     * start nectar shooter at default velocity
+     */
     public void startNectar() {
         nectarIntake.start();
         nectarShooter.start();
     }
-    /// start pollen shooter at default velocity
+
+    /**
+     * start pollen shooter at default velocity
+     */
     public void startPollen() {
         pollenIntake.start();
         pollenShooter.start();
     }
 
-    /// set nectar shooter to a specific velocity
+    /**
+     * set nectar shooter to a specific velocity
+     * @param velocity velocity of the motor in ticks per second
+     */
     public void setNectar(double velocity) {
         nectarIntake.setVelocity(velocity);
         nectarShooter.setVelocity(velocity);
     }
-    /// set nectar shooter to a specific velocity at desired angle rate
+
+    /**
+     * set nectar shooter to a specific velocity at a desired angle rate
+     * @param velocity velocity of the motor at desired angle rate
+     * @param unit degrees or radians per second
+     */
     public void setNectar(double velocity, AngleUnit unit) {
         nectarIntake.setVelocity(velocity, unit);
         nectarShooter.setVelocity(velocity, unit);
     }
 
-    /// set nectar shooter to a specific velocity
+    /**
+     * set pollen shooter to a specific velocity
+     * @param velocity velocity of the motor in ticks per second
+     */
     public void setPollen(double velocity) {
         pollenIntake.setVelocity(velocity);
         pollenShooter.setVelocity(velocity);
     }
-    /// set nectar shooter to a specific velocity at desired angle rate
+
+    /**
+     * set pollen shooter to a specific velocity at a desired angle rate
+     * @param velocity velocity of the motor at desired angle rate
+     * @param unit degrees or radians per second
+     */
     public void setPollen(double velocity, AngleUnit unit) {
         pollenIntake.setVelocity(velocity, unit);
         pollenShooter.setVelocity(velocity, unit);
     }
 
-    /// stop nectar shooter
+    /**
+     * stop nectar shooter
+     */
     public void stopNectar() {
         nectarIntake.stop();
         nectarShooter.stop();
     }
-    /// stop pollen shooter
+
+    /**
+     * stop pollen shooter
+     */
     public void stopPollen() {
         pollenIntake.stop();
         pollenShooter.stop();
+    }
+
+    /// optimize shooter WIP
+    public void startNectarOptimized() {
+        /*
+
+         */
     }
 
 }

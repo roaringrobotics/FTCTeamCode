@@ -20,9 +20,15 @@ public class Intake implements IntakeI {
         rightServo = hardwareMap.get(CRServo.class, "right servo");
         leftServo = hardwareMap.get(CRServo.class, "left servo");
 
+        // This servo needs to be reversed
         leftServo.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
+    /**
+     * set the power for the motors/servos
+     * @param power
+     * speed of the motor/servo -1.0 - 1.0
+     */
     @Override
     public void setPower(double power) {
         this.power = power;
@@ -33,23 +39,8 @@ public class Intake implements IntakeI {
      */
     @Override
     public double getSetPower() {
-        return this.power;
+        return power;
     }
-
-    /**
-     * @return power from encoders
-     */
-    public double getRightPower() {
-        return rightServo.getPower();
-    }
-    /**
-     * @return power from encoders
-     */
-    public double getLeftPower() {
-        return leftServo.getPower();
-    }
-    // def name_of_function(arguments):
-    //      put code here
 
     /**
      * intake items

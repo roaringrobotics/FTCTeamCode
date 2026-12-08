@@ -12,14 +12,14 @@ public interface ShooterI {
     /**
      * set motor mode
      * @param mode
-     * usually RUN_USING_ENCODER
+     * always set to RUN_USING_ENCODER for shooter motors
      */
     void setMode(DcMotor.RunMode mode);
 
     /**
      * sets how the motor behaves at power level 0.0
      * @param behavior
-     * almost always set to BRAKE
+     * always set to BRAKE for shooter motors
      */
     void setZeroPowerBehavior(DcMotor.ZeroPowerBehavior behavior);
 

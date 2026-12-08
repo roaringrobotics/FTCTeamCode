@@ -16,16 +16,12 @@ public class IntakeTest extends LinearOpMode {
     private Shooter shooter;
     FtcDashboard dashboard = FtcDashboard.getInstance();
     Telemetry dashboardTelemetry = dashboard.getTelemetry();
-    private PinpointImpl imu;
 
     float deadZone = 0.35F;
 
     public void runOpMode() throws InterruptedException {
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
-
-        imu = new PinpointImpl(hardwareMap);
-        imu.reset();
 
         sleep(300);
         waitForStart();
@@ -48,8 +44,8 @@ public class IntakeTest extends LinearOpMode {
             else
                 shooter.stopNectar();
 
-            dashboardTelemetry.addData("Left Intake Power", intake.getLeftPower());
-            dashboardTelemetry.addData("Right Intake Power", intake.getRightPower());
+            dashboardTelemetry.addData("Left Intake Power", intake.leftServo.getPower());
+            dashboardTelemetry.addData("Right Intake Power", intake.rightServo.getPower());
             dashboardTelemetry.update();
         }
     }
