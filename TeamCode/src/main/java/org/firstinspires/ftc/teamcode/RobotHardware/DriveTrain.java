@@ -154,11 +154,11 @@ public class DriveTrain {
      * Teleop program for driving the robot field centric
      * @param fieldX field x inputs
      * @param fieldY field y inputs
-     * @param rightStickX left and right inputs on other joystick
+     * @param rightStickX left and right inputs on other joystick for rotation
      * @param powerScale speed of the robot (defined by powerScaler usually)
      */
     public void driveFieldCentric(double fieldX, double fieldY,
-                                  double rightStickX, // rightStickX rotates the robot
+                                  double rightStickX,
                                   double powerScale) {
 
         /* Takes joystick input and sets motor power levels to drive

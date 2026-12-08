@@ -4,8 +4,10 @@ package org.firstinspires.ftc.teamcode.OpModes;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 /// class for utilities we use in all OpModes
-public class OpModeUtil extends OpMode {
+public class OpModeUtil {
     public boolean isRed = false;
 
     // base PID values
@@ -14,15 +16,10 @@ public class OpModeUtil extends OpMode {
     public double kd = 0.0;
     public double change = 1.0;
 
-    @Override
-    public void init() {
-        telemetry.addData("Status", "Initialized");
-        telemetry.update();
-    }
+    private Telemetry telemetry;
 
-    @Override
-    public void loop() {
-
+    public OpModeUtil(Telemetry telemetry) {
+        this.telemetry = telemetry;
     }
 
     /**
@@ -44,7 +41,7 @@ public class OpModeUtil extends OpMode {
      * @param gamepadBoolean the button to press on the controller to change side
      */
     public void displaySide(boolean gamepadBoolean) {
-        isRed = (gamepadBoolean);
+        isRed = switchSide(gamepadBoolean);
 
         String team;
         if (isRed) {
@@ -95,9 +92,9 @@ public class OpModeUtil extends OpMode {
         } else if (gamepad.y && gamepad.dpadDownWasPressed()) {
             kp -= change;
         }
-
         telemetry.addData("PID Values", "kp: %.5f ki: %.5f kd: %.5f", kp, ki, kd);
         telemetry.addData("PID Change", change);
+        telemetry.update();
     }
 
 

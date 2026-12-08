@@ -4,31 +4,29 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.OpModes.OpModeUtil;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
+import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
+import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
 @Autonomous(name = "Position 3")
 public class Pos3 extends LinearOpMode {
     private DriveTrain driveTrain;
     private final ElapsedTime stateTimer = new ElapsedTime();
+    private final OpModeUtil util = new OpModeUtil(telemetry);
+    boolean isRed = false;
+
     @Override
     public void runOpMode() throws InterruptedException {
-        driveTrain = new DriveTrain(hardwareMap);
-        boolean isRed = false;
-        String team;
+        DriveTrain driveTrain = new DriveTrain(hardwareMap);
+        Shooter shooter = new Shooter(hardwareMap);
+        Intake intake = new Intake(hardwareMap);
+
+        driveTrain.imu.reset();
+        sleep(500); // gives time for the imu to fully reset
         while (!isStarted() && !isStopRequested()) {
-            telemetry.addData("Status", "Initialized");
-
-            if (gamepad2.optionsWasPressed()) {
-                isRed = !isRed;
-            }
-            if (isRed) {
-                team = "Red Side";
-            } else {
-                team = "Blue Side";
-            }
-
-            telemetry.addData("Side", team);
-            telemetry.update();
+            isRed = util.switchSide(gamepad1.optionsWasReleased());
+            util.displaySide(gamepad1.optionsWasReleased());
             idle();
         }
 
