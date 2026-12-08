@@ -23,7 +23,7 @@ public class PIDTuning extends LinearOpMode {
 
     private DriveTrain driveTrain;
     private PinpointImpl imu;
-    private OpModeUtil util = new OpModeUtil();
+    private OpModeUtil util = new OpModeUtil(telemetry);
 
     // autonomous 30s timer
     private final ElapsedTime stateTimer = new ElapsedTime();

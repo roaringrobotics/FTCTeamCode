@@ -6,18 +6,22 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.OpModes.OpModeUtil;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
+import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
 import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
 @Autonomous(name = "Position 1")
 public class Pos1 extends LinearOpMode {
     private final ElapsedTime stateTimer = new ElapsedTime();
-    private OpModeUtil util = new OpModeUtil();
+    private final OpModeUtil util = new OpModeUtil(telemetry);
 
     @Override
     public void runOpMode() throws InterruptedException {
         DriveTrain driveTrain = new DriveTrain(hardwareMap);
         Shooter shooter = new Shooter(hardwareMap);
+        Intake intake = new Intake(hardwareMap);
+
         boolean isRed = false;
+
         driveTrain.imu.reset();
         sleep(500); // gives time for the imu to fully reset
         while (!isStarted() && !isStopRequested()) {
@@ -36,7 +40,10 @@ public class Pos1 extends LinearOpMode {
         sleep(500);
         driveTrain.driveToFieldCentric(6.25, 107.75, -180, power, isRed);
         // guessing shooting goes here
-        while (stateTimer.milliseconds() < 5000)
+        stateTimer.reset();
+        while (stateTimer.milliseconds() < 5000) {
+            intake.intake();
             shooter.startShooters();
+        }
     }
 }
