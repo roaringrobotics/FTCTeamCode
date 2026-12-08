@@ -41,6 +41,12 @@ public class Shooter {
         pollenIntake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         pollenShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+        // set default PID values
+        nectarShooter.setPIDValues(350.0, 1.0, 1.0);
+        nectarIntake.setPIDValues(1.0, 2.0, 5.0);
+        pollenShooter.setPIDValues(1.0, 10.0, 0.0);
+        pollenIntake.setPIDValues(150.0, 2.0, 0.0);
+
         // set default velocity
         nectarIntake.setDefaultVelocity(1100);
         pollenIntake.setDefaultVelocity(1130);
