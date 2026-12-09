@@ -14,11 +14,11 @@ public class Intake implements IntakeI {
     public final CRServo leftServo;
 
     // default power the intake runs at
-    double power = 0.9; // I believe the code does not allow for 1.0 or -1.0 for some reason so it defaults to 0.9, at least for servos
+    double power = 1.0;
 
-    public Intake(HardwareMap hardwareMap) {
-        rightServo = hardwareMap.get(CRServo.class, "right servo");
-        leftServo = hardwareMap.get(CRServo.class, "left servo");
+    public Intake(HardwareMap hardwareMap, String rightServoName, String leftServoName) {
+        rightServo = hardwareMap.get(CRServo.class, rightServoName);
+        leftServo = hardwareMap.get(CRServo.class, leftServoName);
 
         // This servo needs to be reversed
         leftServo.setDirection(DcMotorSimple.Direction.REVERSE);
