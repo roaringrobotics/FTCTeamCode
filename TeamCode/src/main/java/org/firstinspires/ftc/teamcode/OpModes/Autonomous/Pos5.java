@@ -38,7 +38,10 @@ public class Pos5 extends LinearOpMode {
         double power = 0.5;
         // start autonomous movement
         driveTrain.driveToFieldCentric(18, 17, 0, power);
-        sleep(5000);
+        while (stateTimer.milliseconds() < 5000) {
+            intake.intake();
+            shooter.startShooters();
+        }
         driveTrain.driveToFieldCentric(-7, 17, 0, power);
         driveTrain.driveToFieldCentric(-7,99, 0, power);
         driveTrain.driveToFieldCentric(-28, 99,-90, power);

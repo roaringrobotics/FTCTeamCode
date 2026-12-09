@@ -37,11 +37,16 @@ public class Pos6 extends LinearOpMode {
         telemetry.update();
         // Start autonomous
         double power = 0.5;
-        driveTrain.driveToFieldCentric(-24, 0, 90, power);
-        //shoot here
-        sleep(5000);
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(3, 3, 0, power);
-        driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
+        driveTrain.driveToFieldCentric(-4, 17, 0, power);
+        while (stateTimer.milliseconds() < 5000) {
+            intake.intake();
+            shooter.startShooters();
+        }
+        shooter.stopShooters();
+        intake.stop();
+
+        driveTrain.driveToFieldCentric(-30, 17, 0, power);
+        driveTrain.driveToFieldCentric(-30, 89, -90, power);
+        driveTrain.driveToFieldCentric(-48, 89, -90, power);
     }
 }

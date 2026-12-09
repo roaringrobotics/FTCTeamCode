@@ -39,7 +39,10 @@ public class Pos2 extends LinearOpMode {
         driveTrain.driveToFieldCentric(63.5, 24, 90, power);
         driveTrain.driveToFieldCentric(63.5, 48, 90, power);
 
-        sleep(5000);
+        while (stateTimer.milliseconds() < 5000) {
+            intake.intake();
+            shooter.startShooters();
+        }
         driveTrain.driveToFieldCentric(63.5, 24, 90, power);
         driveTrain.driveToFieldCentric(3, 3, 0, power);
         driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
