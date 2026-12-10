@@ -12,28 +12,33 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
 @TeleOp(group = "Test")
 public class IntakeTest extends LinearOpMode {
-    private Intake intake;
-    private Shooter shooter;
     FtcDashboard dashboard = FtcDashboard.getInstance();
     Telemetry dashboardTelemetry = dashboard.getTelemetry();
 
     float deadZone = 0.35F;
 
     public void runOpMode() throws InterruptedException {
-        intake = new Intake(hardwareMap);
-        shooter = new Shooter(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
+        Shooter shooter = new Shooter(hardwareMap);
 
         sleep(300);
         waitForStart();
 
 
         while (opModeIsActive()) {
-            if (gamepad1.x)
-                intake.outtake();
-            else if (gamepad1.b)
-                intake.intake();
-            else
-                intake.stop();
+            if (gamepad1.x) {
+                bottomIntake.outtake();
+                topIntake.outtake();
+            }
+            else if (gamepad1.b) {
+                bottomIntake.intake();
+                topIntake.intake();
+            }
+            else {
+                bottomIntake.stop();
+                topIntake.stop();
+            }
 
             if (gamepad1.left_trigger > deadZone)
                 shooter.startPollen();
@@ -44,8 +49,8 @@ public class IntakeTest extends LinearOpMode {
             else
                 shooter.stopNectar();
 
-            dashboardTelemetry.addData("Left Intake Power", intake.leftServo.getPower());
-            dashboardTelemetry.addData("Right Intake Power", intake.rightServo.getPower());
+            dashboardTelemetry.addData("Left Intake Power", bottomIntake.leftServo.getPower());
+            dashboardTelemetry.addData("Right Intake Power", bottomIntake.rightServo.getPower());
             dashboardTelemetry.update();
         }
     }
