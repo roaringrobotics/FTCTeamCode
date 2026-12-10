@@ -38,9 +38,14 @@ public class Pos3 extends LinearOpMode {
         driveTrain.driveToFieldCentric(63.5, 24, 90, power);
         driveTrain.driveToFieldCentric(63.5, 48, 90, power);
         //shoot here
-        sleep(5000);
+        stateTimer.reset();
+        while (stateTimer.milliseconds() < 5000) {
+            intake.intake();
+            shooter.startShooters();
+        }
+        shooter.stopShooters();
+        intake.stop();
         driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(3, 3, 0, power);
         driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
     }
 }

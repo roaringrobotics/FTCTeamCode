@@ -1,10 +1,15 @@
 package org.firstinspires.ftc.teamcode.RobotHardware;
 
+import static java.lang.Thread.sleep;
+
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class Shooter {
@@ -12,6 +17,11 @@ public class Shooter {
     public ShooterMotor pollenIntake;
     public ShooterMotor nectarShooter;
     public ShooterMotor pollenShooter;
+
+    FtcDashboard dashboard = FtcDashboard.getInstance();
+    Telemetry dashboardTelemetry = dashboard.getTelemetry();
+
+    private final ElapsedTime stateTimer = new ElapsedTime();
 
     public Shooter(HardwareMap hardwareMap) {
         nectarIntake = new ShooterMotor(hardwareMap, "nectar intake");
@@ -21,7 +31,7 @@ public class Shooter {
 
         // Reverse shooter motors
         nectarShooter.setDirection(DcMotorSimple.Direction.REVERSE);
-        pollenShooter.setDirection(DcMotorSimple.Direction.REVERSE);
+        pollenIntake.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // Default to BRAKE when power is zero
         nectarIntake.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
@@ -44,8 +54,8 @@ public class Shooter {
         // set default PID values
         nectarShooter.setPIDValues(350.0, 1.0, 1.0);
         nectarIntake.setPIDValues(1.0, 2.0, 5.0);
-        pollenShooter.setPIDValues(1.0, 10.0, 0.0);
-        pollenIntake.setPIDValues(150.0, 2.0, 0.0);
+        pollenShooter.setPIDValues(150.0, 2.0, 0.0);
+        pollenIntake.setPIDValues(1.0, 1.0, 0.0);
 
         // set default velocity
         nectarIntake.setDefaultVelocity(1100);
@@ -198,9 +208,47 @@ public class Shooter {
 
     /// optimize shooter WIP
     public void startNectarOptimized() {
-        /*
+        int ballsShoot = 0;
+        double preVelocity = 2000;
+        double curVelocity = nectarShooter.getVelocity();
 
-         */
+        nectarShooter.setVelocity(2000);
+        while (ballsShoot < 4 ) { // we will never have more than 4 balls as it would be a penalty
+            double velocityDif = preVelocity - curVelocity;
+            if (velocityDif >= 200)
+                ballsShoot += 1;
+
+            nectarShooter.setVelocity(ballsShoot == 0 ? 2000 : 1100);
+            if (ballsShoot >= 1)
+                nectarIntake.start();
+            }
+
+        }
+
+    public void startPollenOptimized() throws InterruptedException {
+        int ballsShoot = 0;
+        double preVelocity = pollenShooter.getVelocity();
+
+        stateTimer.reset();
+        while (ballsShoot < 4 && stateTimer.milliseconds() < 3000) { // we will never have more than 4 balls as it would be a penalty
+            double curVelocity = pollenShooter.getVelocity();
+            double velocityDif = preVelocity - curVelocity;
+            preVelocity = pollenShooter.getVelocity();
+
+            if (pollenShooter.getVelocity() >= 1150) { // faster velocity to shoot the first ball
+                pollenIntake.start();
+            }
+            if (velocityDif >= 100) {
+                ballsShoot++;
+            }
+
+            pollenShooter.setVelocity(1130);
+
+            dashboardTelemetry.addData("Shooter Velocity", pollenShooter.getVelocity());
+            dashboardTelemetry.addData("Intake Velocity", pollenIntake.getVelocity());
+            dashboardTelemetry.addData("Balls shot", ballsShoot);
+            dashboardTelemetry.update();
+        }
+
     }
-
 }
