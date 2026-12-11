@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-/// class for utilities we use in all OpModes
+/// class for utilities we use in most OpModes
 public class OpModeUtil {
     public boolean isRed = false;
 
@@ -16,7 +16,7 @@ public class OpModeUtil {
     public double kd = 0.0;
     public double change = 1.0;
 
-    private Telemetry telemetry;
+    private final Telemetry telemetry;
 
     public OpModeUtil(Telemetry telemetry) {
         this.telemetry = telemetry;
@@ -95,6 +95,25 @@ public class OpModeUtil {
         telemetry.addData("PID Values", "kp: %.5f ki: %.5f kd: %.5f", kp, ki, kd);
         telemetry.addData("PID Change", change);
         telemetry.update();
+    }
+
+    /**
+     * method to return a power level based upon a gamepad input.
+     * used for TeleOp.
+     * @param fullSpeed gamepad input for full speed
+     * @param quarterSpeed gamepad input for quarter speed
+     * @return power level
+     */
+    public double powerScaler(boolean fullSpeed, boolean quarterSpeed) {
+        double powerScale;
+        if (fullSpeed) {
+            powerScale = 1.0;
+        } else if (quarterSpeed) {
+            powerScale = 0.25;
+        } else {
+            powerScale = 0.5;
+        }
+        return powerScale;
     }
 
 

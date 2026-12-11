@@ -3,13 +3,13 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
+import org.firstinspires.ftc.teamcode.RobotHardware.SimpleDriveTrain;
 
 @TeleOp(group = "Test")
 public class MotorTest extends LinearOpMode {
-    private DriveTrain driveTrain;
 
     public void runOpMode() throws InterruptedException {
-        driveTrain = new DriveTrain(hardwareMap);
+        SimpleDriveTrain driveTrain = new SimpleDriveTrain(hardwareMap);
 
         waitForStart();
         while (opModeIsActive()) {

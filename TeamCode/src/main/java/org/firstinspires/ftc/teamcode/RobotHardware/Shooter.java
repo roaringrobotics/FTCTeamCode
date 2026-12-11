@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.RobotHardware;
 
 import static java.lang.Thread.sleep;
 
+import androidx.annotation.NonNull;
+
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -130,9 +132,9 @@ public class Shooter {
      * set nectar shooter to a specific velocity
      * @param velocity velocity of the motor in ticks per second
      */
-    public void setNectar(double velocity) {
-        nectarIntake.setVelocity(velocity);
-        nectarShooter.setVelocity(velocity);
+    public void startNectar(double velocity) {
+        nectarIntake.start(velocity);
+        nectarShooter.start(velocity);
     }
 
     /**
@@ -140,18 +142,18 @@ public class Shooter {
      * @param velocity velocity of the motor at desired angle rate
      * @param unit degrees or radians per second
      */
-    public void setNectar(double velocity, AngleUnit unit) {
-        nectarIntake.setVelocity(velocity, unit);
-        nectarShooter.setVelocity(velocity, unit);
+    public void startNectar(double velocity, AngleUnit unit) {
+        nectarIntake.start(velocity, unit);
+        nectarShooter.start(velocity, unit);
     }
 
     /**
      * set pollen shooter to a specific velocity
      * @param velocity velocity of the motor in ticks per second
      */
-    public void setPollen(double velocity) {
-        pollenIntake.setVelocity(velocity);
-        pollenShooter.setVelocity(velocity);
+    public void startPollen(double velocity) {
+        pollenIntake.start(velocity);
+        pollenShooter.start(velocity);
     }
 
     /**
@@ -159,18 +161,18 @@ public class Shooter {
      * @param velocity velocity of the motor at desired angle rate
      * @param unit degrees or radians per second
      */
-    public void setPollen(double velocity, AngleUnit unit) {
-        pollenIntake.setVelocity(velocity, unit);
-        pollenShooter.setVelocity(velocity, unit);
+    public void startPollen(double velocity, AngleUnit unit) {
+        pollenIntake.start(velocity, unit);
+        pollenShooter.start(velocity, unit);
     }
 
     /**
      * set pollen and nectar shooters to a specific velocity
      * @param velocity velocity of the motors in ticks per second
      */
-    public void setShooters(double velocity) {
-        setNectar(velocity);
-        setPollen(velocity);
+    public void startShooters(double velocity) {
+        startNectar(velocity);
+        startPollen(velocity);
     }
 
     /**
@@ -178,9 +180,9 @@ public class Shooter {
      * @param velocity velocity of the motors in ticks per second
      * @param unit degrees or radians per second
      */
-    public void setShooters(double velocity, AngleUnit unit) {
-        setNectar(velocity, unit);
-        setPollen(velocity, unit);
+    public void startShooters(double velocity, AngleUnit unit) {
+        startNectar(velocity, unit);
+        startPollen(velocity, unit);
     }
     /**
      * stop nectar shooter
@@ -206,49 +208,85 @@ public class Shooter {
         stopPollen();
     }
 
-    /// optimize shooter WIP
-    public void startNectarOptimized() {
+    private void optimizedShooting(double allottedTime, ShooterMotor intake, ShooterMotor shooter) throws InterruptedException {
         int ballsShoot = 0;
-        double preVelocity = 2000;
-        double curVelocity = nectarShooter.getVelocity();
-
-        nectarShooter.setVelocity(2000);
-        while (ballsShoot < 4 ) { // we will never have more than 4 balls as it would be a penalty
-            double velocityDif = preVelocity - curVelocity;
-            if (velocityDif >= 200)
-                ballsShoot += 1;
-
-            nectarShooter.setVelocity(ballsShoot == 0 ? 2000 : 1100);
-            if (ballsShoot >= 1)
-                nectarIntake.start();
-            }
-
-        }
-
-    public void startPollenOptimized() throws InterruptedException {
-        int ballsShoot = 0;
-        double preVelocity = pollenShooter.getVelocity();
+        double preVelocity = shooter.getVelocity();
 
         stateTimer.reset();
-        while (ballsShoot < 4 && stateTimer.milliseconds() < 3000) { // we will never have more than 4 balls as it would be a penalty
-            double curVelocity = pollenShooter.getVelocity();
+        while (ballsShoot < 4 && stateTimer.milliseconds() < allottedTime) { // we will never have more than 4 balls as it would be a penalty
+            double curVelocity = shooter.getVelocity();
             double velocityDif = preVelocity - curVelocity;
-            preVelocity = pollenShooter.getVelocity();
+            preVelocity = shooter.getVelocity();
 
-            if (pollenShooter.getVelocity() >= 1120) { // faster velocity to shoot the first ball
-                pollenIntake.start();
+            shooter.start();
+            if (shooter.getVelocity() >= shooter.getDefaultVelocity()) {
+                intake.start();
             }
             if (velocityDif >= 100) {
                 ballsShoot++;
             }
 
-            pollenShooter.setVelocity(1130);
-
-            dashboardTelemetry.addData("Shooter Velocity", pollenShooter.getVelocity());
-            dashboardTelemetry.addData("Intake Velocity", pollenIntake.getVelocity());
+            dashboardTelemetry.addData("Shooter Velocity", shooter.getVelocity());
+            dashboardTelemetry.addData("Intake Velocity", intake.getVelocity());
             dashboardTelemetry.addData("Balls shot", ballsShoot);
             dashboardTelemetry.update();
+            sleep(50);
         }
+    }
 
+    /**
+     * method to only start intake motor until it reaches a certain speed
+     * @param allottedTime the amount of time in milliseconds we allow the robot to shoot
+     * @throws InterruptedException
+     */
+    public void startNectarOptimized(double allottedTime) throws InterruptedException {
+        optimizedShooting(allottedTime, nectarIntake, nectarShooter);
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed
+     * @param allottedTime the amount of time in milliseconds we allow the robot to shoot
+     * @throws InterruptedException
+     */
+    public void startPollenOptimized(double allottedTime) throws InterruptedException {
+        optimizedShooting(allottedTime, pollenIntake, pollenShooter);
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed.
+     * allows the robot 3 seconds to shoot
+     * @throws InterruptedException
+     */
+    public void startNectarOptimized() throws InterruptedException {
+        startNectarOptimized(3000);
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed.
+     * allows the robot 3 seconds to shoot
+     * @throws InterruptedException
+     */
+    public void startPollenOptimized() throws InterruptedException {
+        startPollenOptimized(3000);
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed
+     * @param allottedTime the amount of time in milliseconds we allow the robot to shoot
+     * @throws InterruptedException
+     */
+    public void startShootersOptimized(double allottedTime) throws InterruptedException {
+        startNectarOptimized(allottedTime);
+        startPollenOptimized(allottedTime);
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed
+     * allows the robot 3 seconds to shoot
+     * @throws InterruptedException
+     */
+    public void startShootersOptimized() throws InterruptedException {
+        startNectarOptimized();
+        startPollenOptimized();
     }
 }

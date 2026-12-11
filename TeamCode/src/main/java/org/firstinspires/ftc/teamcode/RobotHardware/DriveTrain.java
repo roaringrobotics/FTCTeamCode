@@ -501,19 +501,6 @@ public class DriveTrain {
         }
     }
 
-    // Power scaling method to adjust robot speed in TeleOp
-    public double powerScaler(boolean fullSpeed, boolean quarterSpeed) {
-        double powerScale;
-        if (fullSpeed) {
-            powerScale = 1.0;
-        } else if (quarterSpeed) {
-            powerScale = 0.25;
-        } else {
-            powerScale = 0.5;
-        }
-        return powerScale;
-    }
-
     /// old DriveTrain code
     /**
      * Rotates the robot in place by a relative angle (positive = clockwise, negative = counterclockwise).

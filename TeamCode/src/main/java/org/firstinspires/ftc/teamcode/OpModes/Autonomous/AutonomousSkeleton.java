@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Implementations.AndroidLog;
 import org.firstinspires.ftc.teamcode.Implementations.SystemTimeSource;
+import org.firstinspires.ftc.teamcode.OpModes.OpModeUtil;
 import org.firstinspires.ftc.teamcode.Pathing.PowerRampController;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
 import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
@@ -22,61 +23,34 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
   - helper methods to set/stop drive power
 */
 
+/// base class that can be used as a base for an autonomous OpMode
+/// @BioBuzz
 public class AutonomousSkeleton extends LinearOpMode {
-
-    /*
-    define hardware we need here
-
-    Exp. for dashboard
-    ftcDashboard log
-        private FtcDashboard dashboard = FtcDashboard.getInstance();
-     */
-    private DriveTrain driveTrain;
-
-    // autonomous 30s timer
     private final ElapsedTime stateTimer = new ElapsedTime();
+    private final OpModeUtil util = new OpModeUtil(telemetry);
+    double power = 0.5;
 
     @Override
     public void runOpMode() throws InterruptedException {
-        /*
-        initialize hardware
-        initialize all hardware or else you will get a null pointer error
-         */
-        driveTrain = new DriveTrain(hardwareMap);
+        DriveTrain driveTrain = new DriveTrain(hardwareMap);
+        Shooter shooter = new Shooter(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
-        // isRed used to switch autonomous to different side
-        boolean isRed = false;
-        String team;
-
-        // if using an imu always reset the imu before use
-        // imu.reset();
-
-        // show init telemetry until start pressed
+        driveTrain.imu.reset();
+        sleep(300); // gives time for the imu to fully reset
         while (!isStarted() && !isStopRequested()) {
-            telemetry.addData("Status", "Initialized");
-
-            // logic for switching team colors
-            if (gamepad2.optionsWasPressed()) {
-                isRed = !isRed;
-            }
-            if (isRed) {
-                team = "Red Side";
-            } else {
-                team = "Blue Side";
-            }
-
-            // add any more telemetry here
-            telemetry.addData("Side", team);
-            telemetry.update();
+            util.displaySide(gamepad1.optionsWasReleased());
             idle();
         }
 
         stateTimer.reset();
         telemetry.addData("Status", "Started");
-        telemetry.update();
+
         // Start autonomous
-
-
-
+        // write auto code here
     }
 }
+
+
+

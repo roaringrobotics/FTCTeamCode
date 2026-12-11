@@ -9,12 +9,12 @@ import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
 import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
 import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
+/// @BioBuzz
 @Autonomous(name = "Position 3")
 public class Pos3 extends LinearOpMode {
-    private DriveTrain driveTrain;
     private final ElapsedTime stateTimer = new ElapsedTime();
     private final OpModeUtil util = new OpModeUtil(telemetry);
-    boolean isRed = false;
+    double power = 0.5;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -24,9 +24,8 @@ public class Pos3 extends LinearOpMode {
         Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
         driveTrain.imu.reset();
-        sleep(500); // gives time for the imu to fully reset
+        sleep(300); // gives time for the imu to fully reset
         while (!isStarted() && !isStopRequested()) {
-            isRed = util.switchSide(gamepad1.optionsWasReleased());
             util.displaySide(gamepad1.optionsWasReleased());
             idle();
         }
@@ -34,19 +33,15 @@ public class Pos3 extends LinearOpMode {
         stateTimer.reset();
         telemetry.addData("Status", "Started");
         telemetry.update();
+
         // Start autonomous
-        double power = 0.5;
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(63.5, 48, 90, power);
-        //shoot here
-        stateTimer.reset();
-        while (stateTimer.milliseconds() < 5000) {
-            topIntake.intake();
-            shooter.startShooters();
-        }
+        driveTrain.driveToFieldCentric(63.5, 24, 90, power, util.isRed);
+        driveTrain.driveToFieldCentric(63.5, 48, 90, power, util.isRed);
+        topIntake.intake();
+        shooter.startPollenOptimized();
         shooter.stopShooters();
         topIntake.stop();
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power);
-        driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
+        driveTrain.driveToFieldCentric(63.5, 24, 90, power, util.isRed);
+        driveTrain.driveToFieldCentric(-8.5, 3, 0, power, util.isRed);
     }
 }

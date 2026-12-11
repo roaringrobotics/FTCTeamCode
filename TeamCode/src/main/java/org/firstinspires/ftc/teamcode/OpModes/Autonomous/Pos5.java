@@ -10,12 +10,13 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
 import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
 import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
+/// @BioBuzz
 @Autonomous(name = "Position 5")
 public class Pos5 extends LinearOpMode {
     private DriveTrain driveTrain;
     private final ElapsedTime stateTimer = new ElapsedTime();
     private final OpModeUtil util = new OpModeUtil(telemetry);
-    boolean isRed = false;
+    double power = 0.5;
 
     @Override
     public void runOpMode() throws InterruptedException{
@@ -25,9 +26,8 @@ public class Pos5 extends LinearOpMode {
         Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
         driveTrain.imu.reset();
-        sleep(500); // gives time for the imu to fully reset
+        sleep(300); // gives time for the imu to fully reset
         while (!isStarted() && !isStopRequested()) {
-            isRed = util.switchSide(gamepad1.optionsWasReleased());
             util.displaySide(gamepad1.optionsWasReleased());
             idle();
         }
@@ -35,19 +35,15 @@ public class Pos5 extends LinearOpMode {
         stateTimer.reset();
         telemetry.addData("Status", "Started");
         telemetry.update();
-        //set power level
-        double power = 0.5;
-        // start autonomous movement
-        driveTrain.driveToFieldCentric(18, 17, 0, power);
-        stateTimer.reset();
-        while (stateTimer.milliseconds() < 5000) {
-            topIntake.intake();
-            shooter.startShooters();
-        }
+
+        // Start autonomous
+        driveTrain.driveToFieldCentric(18, 17, 0, power, util.isRed);
+        topIntake.intake();
+        shooter.startPollenOptimized();
         shooter.stopShooters();
         topIntake.stop();
-        driveTrain.driveToFieldCentric(-7, 17, 0, power);
-        driveTrain.driveToFieldCentric(-28, 99,-90, power);
+        driveTrain.driveToFieldCentric(-7, 17, 0, power, util.isRed);
+        driveTrain.driveToFieldCentric(-28, 99,-90, power, util.isRed);
     }
 
 }

@@ -80,16 +80,11 @@ public interface ShooterI {
     void start();
 
     /**
-     * stops the motors
-     */
-    void stop();
-
-    /**
      * sets the velocity of the motor
      * @param velocity
      * velocity defaults to ticks per second
      */
-    void setVelocity(double velocity);
+    void start(double velocity);
 
     /**
      * sets the velocity of the motor with desired angle unit rate
@@ -97,7 +92,12 @@ public interface ShooterI {
      * @param unit
      * DEGREES or RADIANS
      */
-    void setVelocity(double velocity, AngleUnit unit);
+    void start(double velocity, AngleUnit unit);
+
+    /**
+     * stops the motors
+     */
+    void stop();
 
     /**
      * @return velocity off encoders
