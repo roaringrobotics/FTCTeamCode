@@ -20,7 +20,8 @@ public class Pos3 extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         DriveTrain driveTrain = new DriveTrain(hardwareMap);
         Shooter shooter = new Shooter(hardwareMap);
-        Intake intake = new Intake(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
         driveTrain.imu.reset();
         sleep(500); // gives time for the imu to fully reset
@@ -40,11 +41,11 @@ public class Pos3 extends LinearOpMode {
         //shoot here
         stateTimer.reset();
         while (stateTimer.milliseconds() < 5000) {
-            intake.intake();
+            topIntake.intake();
             shooter.startShooters();
         }
         shooter.stopShooters();
-        intake.stop();
+        topIntake.stop();
         driveTrain.driveToFieldCentric(63.5, 24, 90, power);
         driveTrain.driveToFieldCentric(-8.5, 3, 0, power);
     }

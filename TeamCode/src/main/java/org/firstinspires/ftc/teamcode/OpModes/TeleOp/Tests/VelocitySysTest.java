@@ -8,14 +8,15 @@ import org.firstinspires.ftc.teamcode.RobotHardware.VelocityTestHardware;
 public class VelocitySysTest extends OpMode {
 
     private VelocityTestHardware shooter;
-
+    private Intake bottomIntake;
+    private Intake topIntake;
     private static final double SHOOT_SPEED = 1300;
-    private Intake intake;
 
     @Override
     public void init() {
         shooter = new VelocityTestHardware(hardwareMap);
-        intake = new Intake(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
         telemetry.addLine("Velocity Shooter Test Ready");
         telemetry.addLine("RT = Spin up shooter");
@@ -41,12 +42,12 @@ public class VelocitySysTest extends OpMode {
             shooter.stopFeed();
         }
         if (gamepad1.right_trigger > 0.5) {
-            intake.intake();
+            topIntake.intake();
         } else {
-            intake.stop();
+            topIntake.stop();
         }
         if (gamepad1.left_trigger > 0.5){
-            intake.outtake();
+            topIntake.outtake();
         }
 
 

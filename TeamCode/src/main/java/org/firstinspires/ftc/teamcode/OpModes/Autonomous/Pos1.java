@@ -18,7 +18,8 @@ public class Pos1 extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         DriveTrain driveTrain = new DriveTrain(hardwareMap);
         Shooter shooter = new Shooter(hardwareMap);
-        Intake intake = new Intake(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
         boolean isRed = false;
 
@@ -42,7 +43,8 @@ public class Pos1 extends LinearOpMode {
         // guessing shooting goes here
         stateTimer.reset();
         while (stateTimer.milliseconds() < 5000) {
-            intake.intake();
+            topIntake.intake();
+            bottomIntake.intake();
             shooter.startShooters();
         }
     }

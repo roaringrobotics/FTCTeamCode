@@ -27,25 +27,18 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 @Autonomous(name = "Heading Test", group = "Test")
 public class HeadingTest extends LinearOpMode {
 
-    private DriveTrain driveTrain;
-    private Shooter shooter;
     private PinpointImpl imu;
-    private Intake intake;
     private final AndroidLog log = new AndroidLog();
-
-
-    // Hardware placeholders - change names to match your robot configuration
-    private DcMotor leftDrive = null;
-    private DcMotor rightDrive = null;
 
     private final ElapsedTime stateTimer = new ElapsedTime();
 
     @Override
     public void runOpMode() throws InterruptedException {
-        driveTrain = new DriveTrain(hardwareMap);
+        DriveTrain driveTrain = new DriveTrain(hardwareMap);
         imu = new PinpointImpl(hardwareMap);
-        intake = new Intake(hardwareMap);
-        shooter = new Shooter(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
+        Shooter shooter = new Shooter(hardwareMap);
 
         PowerRampController rampDrive = new PowerRampController(
                 .1,

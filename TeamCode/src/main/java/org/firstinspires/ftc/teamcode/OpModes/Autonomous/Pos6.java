@@ -25,7 +25,8 @@ public class Pos6 extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         DriveTrain driveTrain = new DriveTrain(hardwareMap);
         Shooter shooter = new Shooter(hardwareMap);
-        Intake intake = new Intake(hardwareMap);
+        Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+        Intake topIntake = new Intake(hardwareMap, "right top", "left top");
 
         driveTrain.imu.reset();
         sleep(500); // gives time for the imu to fully reset
@@ -44,13 +45,13 @@ public class Pos6 extends LinearOpMode {
         driveTrain.driveToFieldCentric(-4, 19, 0, power);
         stateTimer.reset();
         while (stateTimer.milliseconds() < 5000) {
-            intake.intake();
+            topIntake.intake();
             shooter.startPollenOptimized();
             dashboardTelemetry.addData("Pollen Velocity", shooter.pollenShooter.getVelocity());
             dashboardTelemetry.update();
         }
         shooter.stopShooters();
-        intake.stop();
+        topIntake.stop();
         driveTrain.driveToFieldCentric(-30, 17, 0, power);
         driveTrain.driveToFieldCentric(-48, 89, -90, power);
 

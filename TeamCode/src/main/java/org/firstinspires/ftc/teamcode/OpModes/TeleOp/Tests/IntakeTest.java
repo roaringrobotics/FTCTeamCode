@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.OpModes.TeleOp.Tests;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
@@ -30,15 +31,27 @@ public class IntakeTest extends LinearOpMode {
             if (gamepad1.x) {
                 bottomIntake.outtake();
                 topIntake.outtake();
-            }
-            else if (gamepad1.b) {
+            } else if (gamepad1.b) {
                 bottomIntake.intake();
                 topIntake.intake();
-            }
-            else {
+            } else {
                 bottomIntake.stop();
                 topIntake.stop();
             }
+//            if (gamepad1.dpad_up) {
+//                bottomIntake.intake();
+//            } else if (gamepad1.dpad_down) {
+//                bottomIntake.outtake();
+//            } else {
+//                bottomIntake.stop();
+//            }
+//            if (gamepad1.dpad_left) {
+//                topIntake.intake();
+//            } else if (gamepad1.dpad_right) {
+//                topIntake.outtake();
+//            } else {
+//                topIntake.stop();
+//            }
 
             if (gamepad1.left_trigger > deadZone)
                 shooter.startPollen();
@@ -49,8 +62,10 @@ public class IntakeTest extends LinearOpMode {
             else
                 shooter.stopNectar();
 
-            dashboardTelemetry.addData("Left Intake Power", bottomIntake.leftServo.getPower());
-            dashboardTelemetry.addData("Right Intake Power", bottomIntake.rightServo.getPower());
+            dashboardTelemetry.addData("Right bottom power", bottomIntake.rightServo.getPower());
+            dashboardTelemetry.addData("Left bottom power", bottomIntake.leftServo.getPower());
+            dashboardTelemetry.addData("Right top power", topIntake.rightServo.getPower());
+            dashboardTelemetry.addData("Left top power", topIntake.leftServo.getPower());
             dashboardTelemetry.update();
         }
     }

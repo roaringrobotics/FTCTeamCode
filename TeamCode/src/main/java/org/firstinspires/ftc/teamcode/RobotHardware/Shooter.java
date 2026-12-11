@@ -235,7 +235,7 @@ public class Shooter {
             double velocityDif = preVelocity - curVelocity;
             preVelocity = pollenShooter.getVelocity();
 
-            if (pollenShooter.getVelocity() >= 1150) { // faster velocity to shoot the first ball
+            if (pollenShooter.getVelocity() >= 1120) { // faster velocity to shoot the first ball
                 pollenIntake.start();
             }
             if (velocityDif >= 100) {

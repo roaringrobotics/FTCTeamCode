@@ -22,11 +22,6 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
     @TeleOp
     public class TeleOpBiobuzz extends LinearOpMode {
-        private DriveTrain driveTrain;
-        private Intake intake;
-        private Shooter shooter;
-        private PinpointImpl imu;
-
         FtcDashboard dashboard = FtcDashboard.getInstance();
         Telemetry dashboardTelemetry = dashboard.getTelemetry();
 
@@ -34,12 +29,12 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
         float deadZone = 0.35F;
 
         public void runOpMode() throws InterruptedException {
-            driveTrain = new DriveTrain(hardwareMap);
-            intake = new Intake(hardwareMap);
-            shooter = new Shooter(hardwareMap);
+            DriveTrain driveTrain = new DriveTrain(hardwareMap);
+            Intake bottomIntake = new Intake(hardwareMap, "right bottom", "left bottom");
+            Intake topIntake = new Intake(hardwareMap, "right top", "left top");
+            Shooter shooter = new Shooter(hardwareMap);
 
-            imu = new PinpointImpl(hardwareMap);
-            imu.reset();
+            driveTrain.imu.reset();
             sleep(300);
             waitForStart();
 
@@ -52,15 +47,21 @@ import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
                 driveTrain.driveFieldCentric(fieldX, fieldY, rotate, powerScale);
 
                 if (gamepad1.options) {
-                    imu.reset();
+                    driveTrain.imu.reset();
                 }
 
-                if (gamepad2.x)
-                    intake.outtake();
-                else if (gamepad2.b)
-                    intake.intake();
-                else
-                    intake.stop();
+                if (gamepad1.x) {
+                    topIntake.outtake();
+                    bottomIntake.outtake();
+                }
+                else if (gamepad1.b) {
+                    topIntake.intake();
+                    bottomIntake.outtake();
+                }
+                else {
+                    topIntake.stop();
+                    bottomIntake.stop();
+                }
 
                 if (gamepad2.left_trigger > deadZone)
                     shooter.startPollen();
