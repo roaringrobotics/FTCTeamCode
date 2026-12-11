@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.RobotHardware;
 
 import static java.lang.Thread.sleep;
 
-import androidx.annotation.NonNull;
-
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -208,6 +206,19 @@ public class Shooter {
         stopPollen();
     }
 
+    /// used in TeleOp OpModes
+    private void optimizedShooting(ShooterMotor intake, ShooterMotor shooter) {
+        shooter.start();
+        if (shooter.getVelocity() >= shooter.getDefaultVelocity()) {
+            intake.start();
+        }
+
+        dashboardTelemetry.addData("Shooter Velocity", shooter.getVelocity());
+        dashboardTelemetry.addData("Intake Velocity", intake.getVelocity());
+        dashboardTelemetry.update();
+    }
+
+    /// used in autonomous OpModes
     private void optimizedShooting(double allottedTime, ShooterMotor intake, ShooterMotor shooter) throws InterruptedException {
         int ballsShoot = 0;
         double preVelocity = shooter.getVelocity();
@@ -232,6 +243,24 @@ public class Shooter {
             dashboardTelemetry.update();
             sleep(50);
         }
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed.
+     * used only in TeleOp
+     * @throws InterruptedException
+     */
+    public void startNectarTeleOp() throws InterruptedException {
+        optimizedShooting(nectarIntake, nectarShooter);
+    }
+
+    /**
+     * method to only start intake motor until it reaches a certain speed.
+     * used only in TeleOp
+     * @throws InterruptedException
+     */
+    public void startPollenTeleOp() throws InterruptedException {
+        optimizedShooting(pollenIntake, pollenShooter);
     }
 
     /**

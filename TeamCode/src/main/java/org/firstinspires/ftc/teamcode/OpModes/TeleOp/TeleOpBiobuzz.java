@@ -3,22 +3,14 @@ package org.firstinspires.ftc.teamcode.OpModes.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.OpModes.OpModeUtil;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
 
 import com.acmerobotics.dashboard.FtcDashboard;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Implementations.AndroidLog;
-import org.firstinspires.ftc.teamcode.Implementations.SystemTimeSource;
-import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
 
 import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
-import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
 import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
 /// @BioBuzz
@@ -62,18 +54,18 @@ public class TeleOpBiobuzz extends LinearOpMode {
                 bottomIntake.outtake();
             } else if (gamepad2.square) {
                 topIntake.intake();
-                bottomIntake.outtake();
+                bottomIntake.intake();
             } else {
                 topIntake.stop();
                 bottomIntake.stop();
             }
 
             if (gamepad2.left_trigger > deadZone)
-                shooter.startPollen();
+                shooter.startPollenTeleOp();
             else
                 shooter.stopPollen();
             if (gamepad2.right_trigger > deadZone)
-                shooter.startNectar();
+                shooter.startNectarTeleOp();
             else
                 shooter.stopNectar();
         }
