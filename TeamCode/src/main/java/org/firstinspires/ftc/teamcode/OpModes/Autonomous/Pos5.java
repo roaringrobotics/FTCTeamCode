@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.OpModes.OpModeUtil;
 import org.firstinspires.ftc.teamcode.RobotHardware.DriveTrain;
 import org.firstinspires.ftc.teamcode.RobotHardware.Intake;
-import org.firstinspires.ftc.teamcode.RobotHardware.PinpointImpl;
 import org.firstinspires.ftc.teamcode.RobotHardware.Shooter;
 
 /// @BioBuzz
@@ -39,7 +38,7 @@ public class Pos5 extends LinearOpMode {
         // Start autonomous
         driveTrain.driveToFieldCentric(18, 17, 0, power, util.isRed);
         topIntake.intake();
-        shooter.startPollenOptimized();
+        shooter.startPollenAuto();
         shooter.stopShooters();
         topIntake.stop();
         driveTrain.driveToFieldCentric(-7, 17, 0, power, util.isRed);

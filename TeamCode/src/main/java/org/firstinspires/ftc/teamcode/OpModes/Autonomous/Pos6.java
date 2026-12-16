@@ -44,7 +44,7 @@ public class Pos6 extends LinearOpMode {
         // Start autonomous
         driveTrain.driveToFieldCentric(-4, 19, 0, power, util.isRed);
         topIntake.intake();
-        shooter.startPollenOptimized();
+        shooter.startPollenAuto();
         shooter.stopShooters();
         topIntake.stop();
         driveTrain.driveToFieldCentric(-30, 17, 0, power, util.isRed);

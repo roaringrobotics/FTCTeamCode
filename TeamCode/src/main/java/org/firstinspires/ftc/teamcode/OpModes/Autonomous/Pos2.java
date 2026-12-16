@@ -39,7 +39,7 @@ public class Pos2 extends LinearOpMode {
         driveTrain.driveToFieldCentric(63.5, 24, 90, power, util.isRed);
         driveTrain.driveToFieldCentric(63.5, 48, 90, power, util.isRed);
         topIntake.intake();
-        shooter.startPollenOptimized();
+        shooter.startPollenAuto();
         shooter.stopShooters();
         topIntake.stop();
         driveTrain.driveToFieldCentric(63.5, 24, 90, power, util.isRed);

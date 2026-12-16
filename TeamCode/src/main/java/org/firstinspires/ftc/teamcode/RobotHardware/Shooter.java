@@ -59,9 +59,9 @@ public class Shooter {
 
         // set default velocity
         nectarIntake.setDefaultVelocity(1100);
-        pollenIntake.setDefaultVelocity(1130);
+        pollenIntake.setDefaultVelocity(1000);
         nectarShooter.setDefaultVelocity(1100);
-        pollenShooter.setDefaultVelocity(1130);
+        pollenShooter.setDefaultVelocity(1000);
     }
 
     /**
@@ -209,6 +209,11 @@ public class Shooter {
     /// used in TeleOp OpModes
     private void optimizedShooting(ShooterMotor intake, ShooterMotor shooter) {
         shooter.start();
+//        stateTimer.reset();
+//        if (stateTimer.milliseconds() >= 3000) {
+//            shooter.stop();
+//            intake.stop();
+//        }
         if (shooter.getVelocity() >= shooter.getDefaultVelocity()) {
             intake.start();
         }
@@ -268,7 +273,7 @@ public class Shooter {
      * @param allottedTime the amount of time in milliseconds we allow the robot to shoot
      * @throws InterruptedException
      */
-    public void startNectarOptimized(double allottedTime) throws InterruptedException {
+    public void startNectarAuto(double allottedTime) throws InterruptedException {
         optimizedShooting(allottedTime, nectarIntake, nectarShooter);
     }
 
@@ -277,7 +282,7 @@ public class Shooter {
      * @param allottedTime the amount of time in milliseconds we allow the robot to shoot
      * @throws InterruptedException
      */
-    public void startPollenOptimized(double allottedTime) throws InterruptedException {
+    public void startPollenAuto(double allottedTime) throws InterruptedException {
         optimizedShooting(allottedTime, pollenIntake, pollenShooter);
     }
 
@@ -286,8 +291,8 @@ public class Shooter {
      * allows the robot 3 seconds to shoot
      * @throws InterruptedException
      */
-    public void startNectarOptimized() throws InterruptedException {
-        startNectarOptimized(3000);
+    public void startNectarAuto() throws InterruptedException {
+        startNectarAuto(3000);
     }
 
     /**
@@ -295,8 +300,8 @@ public class Shooter {
      * allows the robot 3 seconds to shoot
      * @throws InterruptedException
      */
-    public void startPollenOptimized() throws InterruptedException {
-        startPollenOptimized(3000);
+    public void startPollenAuto() throws InterruptedException {
+        startPollenAuto(3000);
     }
 
     /**
@@ -304,9 +309,9 @@ public class Shooter {
      * @param allottedTime the amount of time in milliseconds we allow the robot to shoot
      * @throws InterruptedException
      */
-    public void startShootersOptimized(double allottedTime) throws InterruptedException {
-        startNectarOptimized(allottedTime);
-        startPollenOptimized(allottedTime);
+    public void startShootersAuto(double allottedTime) throws InterruptedException {
+        startNectarAuto(allottedTime);
+        startPollenAuto(allottedTime);
     }
 
     /**
@@ -314,8 +319,8 @@ public class Shooter {
      * allows the robot 3 seconds to shoot
      * @throws InterruptedException
      */
-    public void startShootersOptimized() throws InterruptedException {
-        startNectarOptimized();
-        startPollenOptimized();
+    public void startShootersAuto() throws InterruptedException {
+        startNectarAuto();
+        startPollenAuto();
     }
 }

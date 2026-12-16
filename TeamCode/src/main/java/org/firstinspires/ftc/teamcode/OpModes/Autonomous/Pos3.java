@@ -35,13 +35,15 @@ public class Pos3 extends LinearOpMode {
         telemetry.update();
 
         // Start autonomous
+        driveTrain.imu.reset();
+        sleep(350);
         driveTrain.driveToFieldCentric(63.5, 24, 90, power, util.isRed);
-        driveTrain.driveToFieldCentric(63.5, 48, 90, power, util.isRed);
+        driveTrain.driveToFieldCentric(53, 50, 90, power, util.isRed);
         topIntake.intake();
-        shooter.startPollenOptimized();
+        shooter.startPollenAuto();
         shooter.stopShooters();
         topIntake.stop();
-        driveTrain.driveToFieldCentric(63.5, 24, 90, power, util.isRed);
+        driveTrain.driveToFieldCentric(53, 24, 90, power, util.isRed);
         driveTrain.driveToFieldCentric(-8.5, 3, 0, power, util.isRed);
     }
 }

@@ -13,6 +13,7 @@ public class ShooterMotor implements ShooterI {
 
     // default velocity
     private double velocity = 1000;
+
     // change angular rate for default velocity
     private enum AngularRate {
         TICKS_PER_SECOND,

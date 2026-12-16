@@ -60,14 +60,18 @@ public class TeleOpBiobuzz extends LinearOpMode {
                 bottomIntake.stop();
             }
 
-            if (gamepad2.left_trigger > deadZone)
+            if (gamepad2.left_trigger > deadZone) {
                 shooter.startPollenTeleOp();
-            else
+            }
+            else {
                 shooter.stopPollen();
-            if (gamepad2.right_trigger > deadZone)
+            }
+            if (gamepad2.right_trigger > deadZone) {
                 shooter.startNectarTeleOp();
-            else
+            }
+            else {
                 shooter.stopNectar();
+            }
         }
     }
 }

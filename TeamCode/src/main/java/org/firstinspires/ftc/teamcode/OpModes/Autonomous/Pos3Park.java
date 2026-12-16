@@ -35,6 +35,8 @@ public class Pos3Park extends LinearOpMode {
         telemetry.update();
 
         // Start autonomous
-        driveTrain.driveToFieldCentric(-8.5, 3, 0, power, util.isRed);
+        driveTrain.imu.reset();
+        sleep(350);
+        driveTrain.driveToFieldCentric(-26.5, 3, 0, power, util.isRed);
     }
 }
